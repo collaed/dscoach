@@ -34,6 +34,10 @@
 | `DB_NAME` | `coaching` |
 | `SECRET_KEY` | Flask session signing key (stored in GitHub Secrets for CI) |
 | `PORT` | `8000` |
+| `LINTELLO_URL` | `http://172.19.0.1:34927`: the bridge from ecb.pm to Lintello on fides, which runs the AI features on free providers |
+| `LINTELLO_KEY` | The bridge's key for this app: `/root/claude/dashboard/proxy/lintello-dscoaching.key` on fides |
+| `LINTELLO_DATA` | Optional. `no_training` (default): coachees' data only goes to providers that declare they do not train on it. `any`: every provider |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN` | Optional. Cloudflare Workers AI, used when Lintello gives no answer |
 
 ### Deploy Flow (automated via CI)
 
@@ -75,6 +79,8 @@ ssh ecb.pm 'docker run -d --name coaching \
   -e DB_NAME=coaching \
   -e SECRET_KEY=<secret-key> \
   -e PORT=8000 \
+  -e LINTELLO_URL=http://172.19.0.1:34927 \
+  -e LINTELLO_KEY=<lintello-key> \
   --restart unless-stopped \
   coaching-coaching'
 ssh ecb.pm "docker network connect web coaching"

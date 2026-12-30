@@ -94,6 +94,8 @@ jobs:
               -e DB_NAME=coaching \
               -e SECRET_KEY=${{ secrets.SECRET_KEY }} \
               -e PORT=8000 \
+              -e LINTELLO_URL=http://172.19.0.1:34927 \
+              -e LINTELLO_KEY=${{ secrets.LINTELLO_KEY }} \
               --restart unless-stopped \
               coaching-coaching
             docker network connect web coaching

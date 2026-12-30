@@ -7,6 +7,7 @@ Configure these in: Settings → Secrets and variables → Actions
 | `DEPLOY_SSH_KEY` | SSH private key for deploying to ecb.pm | Generate with `ssh-keygen -t ed25519 -C "github-actions-deploy"`, add public key to `root@ecb.pm:~/.ssh/authorized_keys` |
 | `DEPLOY_SSH_KNOWN_HOSTS` | SSH host key for ecb.pm | Run `ssh-keyscan ecb.pm` and paste the output |
 | `DB_PASSWORD` | PostgreSQL password for the `coaching` user on ecb.pm | Stored in the `docker run` command that created the postgres container |
+| `LINTELLO_KEY` | Key for free AI through Lintello on fides, over the bridge | `/root/claude/dashboard/proxy/lintello-dscoaching.key` on fides |
 | `SECRET_KEY` | Flask session signing key | Generate with `python3 -c "import secrets; print(secrets.token_hex(32))"` |
 | `SONAR_TOKEN` | SonarCloud analysis upload | https://sonarcloud.io/account/security → Generate Tokens |
 

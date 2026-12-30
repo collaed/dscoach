@@ -6,7 +6,7 @@ import os
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from ai import _build_profile_prompt, _cf_ai_complete
+from ai import _build_profile_prompt, ai_complete
 from auth import login_required
 from automation import _completion_hours, _engagement_score, _payment_compliance, _weekly_report
 from flask import Blueprint, Response, abort, flash, redirect, render_template_string, request, session, url_for
@@ -519,7 +519,7 @@ def get_profile_prompt(cid):
 @bp.route("/coach/coachee/<int:cid>/generate-profile", methods=["POST"])
 @login_required("coach")
 def generate_profile(cid):
-    """Server-side AI profile generation via Cloudflare Workers AI; persists to psychological_profile.
+    """Server-side AI profile generation via the configured AI backend; persists to psychological_profile.
 
     Route POST /coach/coachee/<cid>/generate-profile — JSON endpoint; no screen.
     When: on the "Generate profile" button click on the coachee detail screen.
@@ -531,7 +531,7 @@ def generate_profile(cid):
     prompt = _build_profile_prompt(cid)
     if not prompt:
         return json.dumps({"error": "No data to build profile"}), 400, {"Content-Type": "application/json"}
-    result = _cf_ai_complete(prompt, max_tokens=1024)
+    result = ai_complete(prompt, max_tokens=1024)
     if result.startswith("[AI"):
         return json.dumps({"error": result}), 503, {"Content-Type": "application/json"}
     # Save to DB
@@ -633,7 +633,7 @@ def analyze_text():
             f"attachment tendencies, areas of strength, areas of concern, and any recommendations for a coach "
             f"working with them. Max 400 words. Be empathetic but honest.\n\nTEXT:\n{input_text[:15000]}"
         )
-        result = _cf_ai_complete(prompt, max_tokens=1024)
+        result = ai_complete(prompt, max_tokens=1024)
         if result.startswith("[AI"):
             return json.dumps({"error": result}), 503, {"Content-Type": "application/json"}
         return json.dumps({"result": result}), 200, {"Content-Type": "application/json"}
@@ -1792,7 +1792,7 @@ TRACKING:
 
 Write a professional summary identifying: 1) Key wins 2) Areas of concern 3) Suggested focus for next week."""
 
-    result = _cf_ai_complete(prompt, max_tokens=800)
+    result = ai_complete(prompt, max_tokens=800)
     if result.startswith("[AI"):
         return json.dumps({"error": result}), 503, {"Content-Type": "application/json"}
 
@@ -1870,7 +1870,7 @@ Recent conditioning responses: {"; ".join(recent_responses[:2]) if recent_respon
 
 Write ONE conditioning prompt (2-4 sentences). It should be thought-provoking, push their growth edge, and reinforce the dynamic. Address them by name. Do NOT explain what you're doing — just write the prompt itself."""
 
-    result = _cf_ai_complete(prompt, max_tokens=300)
+    result = ai_complete(prompt, max_tokens=300)
     if result.startswith("[AI"):
         return json.dumps({"error": result}), 503, {"Content-Type": "application/json"}
 
