@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week Plan</title>
 <link rel="stylesheet" href="/static/style.css">
 </head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <a href="/coach">← Dashboard</a>
 </nav>
 {{ flash_block }}
@@ -20,7 +20,7 @@
 <div class="row">
 <div>
 <label>Day of Week</label>
-<select name="day_of_week" required>
+<select name="day_of_week" required aria-label="Day of Week">
 <option value="0">Monday</option>
 <option value="1">Tuesday</option>
 <option value="2">Wednesday</option>
@@ -32,13 +32,13 @@
 </div>
 <div>
 <label>Task Template</label>
-<select name="template_id" required>
+<select name="template_id" required aria-label="Task Template">
 {% for t in templates %}<option value="{{ t.id }}">{{ t.title }}</option>{% endfor %}
 </select>
 </div>
 <div>
 <label>For (optional)</label>
-<select name="coachee_id">
+<select name="coachee_id" aria-label="For (optional)">
 <option value="">All coachees</option>
 {% for cc in coachees %}<option value="{{ cc.id }}">{{ cc.name }}</option>{% endfor %}
 </select>

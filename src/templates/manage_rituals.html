@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manage Rituals</title>
 <link rel="stylesheet" href="/static/style.css">
 </head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <a href="/coach">← Dashboard</a>
 </nav>
 {{ flash_block }}
@@ -17,13 +17,13 @@
     {{ csrf_field() }}
 <input type="hidden" name="action" value="create">
 <label>Name</label>
-<input type="text" name="name" required placeholder="e.g. Morning greeting, Evening report...">
+<input type="text" name="name" required placeholder="e.g. Morning greeting, Evening report..." aria-label="Name">
 <label>Description (optional)</label>
-<textarea name="description" placeholder="What the coachee should do..." style="min-height:60px"></textarea>
+<textarea name="description" placeholder="What the coachee should do..." style="min-height:60px" aria-label="Description (optional)"></textarea>
 <div class="row">
 <div>
 <label>Schedule</label>
-<select name="schedule">
+<select name="schedule" aria-label="Schedule">
 <option value="daily">Daily</option>
 <option value="weekdays">Weekdays (Mon-Fri)</option>
 <option value="weekends">Weekends</option>
@@ -32,14 +32,14 @@
 </div>
 <div>
 <label>Assign to</label>
-<select name="coachee_id">
+<select name="coachee_id" aria-label="Assign to">
 <option value="">All coachees</option>
 {% for cc in coachees %}<option value="{{ cc.id }}">{{ cc.name }}</option>{% endfor %}
 </select>
 </div>
 </div>
 <label>Custom days (comma-separated: mon,tue,wed,thu,fri,sat,sun)</label>
-<input type="text" name="schedule_days" placeholder="mon,wed,fri">
+<input type="text" name="schedule_days" placeholder="mon,wed,fri" aria-label="Custom days (comma-separated: mon,tue,wed,thu,fri,sat,sun)">
 <button type="submit">Create Ritual</button>
 </form>
 </div>

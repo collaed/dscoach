@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Draft Contract</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -7,7 +7,7 @@
 .sec-row{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--border)}
 .sec-row input[type=text]{width:50px;flex:none}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach/coachee/{{ coachee.id }}">&larr; {{ coachee.name }}</a></nav>
+<nav><h1 class="title">DSCoaching</h1><a href="/coach/coachee/{{ coachee.id }}">&larr; {{ coachee.name }}</a></nav>
 <div class="page">
 <h2>🧩 Draft Contract — {{ coachee.name }}</h2>
 {{ flash_block }}
@@ -21,7 +21,7 @@
 {% for s in sections %}
 <div class="sec-row">
 <input type="checkbox" name="section_ids" value="{{ s.id }}"{% if s.id in selected_ids %} checked{% endif %}>
-<input type="text" name="order_{{ s.id }}" placeholder="{{ s.sort_hint }}">
+<input type="text" name="order_{{ s.id }}" placeholder="{{ s.sort_hint }}" aria-label="{{ s.sort_hint }}">
 <span><strong>{{ s.title }}</strong> <span class="badge">{{ s.category }}</span>{% if not s.coach_id %} <span class="badge">default</span>{% endif %}
 {% if s.reusability == 'adapt_heavily' %}<br><span class="warn-adapt">⚠ Drawn from a real personal example — read and rewrite before using.</span>{% endif %}
 </span>
@@ -39,7 +39,7 @@
 <input type="hidden" name="action" value="save">
 {% for sid in selected_ids %}<input type="hidden" name="section_ids" value="{{ sid }}">{% endfor %}
 <label>Assembled text <span class="muted small">(fully editable — any remaining {{ '{{placeholder}}' }} can be filled in by hand)</span></label>
-<textarea name="assembled_text" rows="22" style="font-family:monospace;font-size:.85rem">{{ assembled }}</textarea>
+<textarea name="assembled_text" rows="22" style="font-family:monospace;font-size:.85rem" aria-label="Assembled text (fully editable — any remaining {{ '{{placeholder}}' }} can be filled in by hand)">{{ assembled }}</textarea>
 
 {% if section_tasks %}
 <h4>Sample tasks from the selected sections</h4>

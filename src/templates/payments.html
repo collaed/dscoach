@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Payments — {{ coachee.name }}</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -12,7 +12,7 @@
 </style>
 </head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <a href="/coach/coachee/{{ coachee.id }}">← {{ coachee.name }}</a>
 <a href="/coach">Dashboard</a>
 </nav>
@@ -39,7 +39,7 @@
 <div class="row">
 <div>
 <label>Frequency</label>
-<select name="frequency" required>
+<select name="frequency" required aria-label="Frequency">
 <option value="daily"{% if plan and plan.frequency == 'daily' %} selected{% endif %}>Daily</option>
 <option value="weekly"{% if plan and plan.frequency == 'weekly' %} selected{% endif %}>Weekly</option>
 <option value="monthly"{% if plan and plan.frequency == 'monthly' %} selected{% endif %}>Monthly</option>
@@ -48,15 +48,15 @@
 </div>
 <div>
 <label>Amount</label>
-<input type="text" name="plan_amount" value="{{ plan.amount if plan else '' }}" required placeholder="50.00">
+<input type="text" name="plan_amount" value="{{ plan.amount if plan else '' }}" required placeholder="50.00" aria-label="Amount">
 </div>
 <div>
 <label>Currency</label>
-<input type="text" name="currency" value="{{ plan.currency if plan else 'EUR' }}" style="width:80px" placeholder="EUR">
+<input type="text" name="currency" value="{{ plan.currency if plan else 'EUR' }}" style="width:80px" placeholder="EUR" aria-label="Currency">
 </div>
 <div>
 <label>Start Date</label>
-<input type="date" name="start_date" value="{{ plan.start_date if plan else '' }}" required>
+<input type="date" name="start_date" value="{{ plan.start_date if plan else '' }}" required aria-label="Start Date">
 </div>
 </div>
 <div style="display:flex;gap:.5rem;margin-top:.5rem">
@@ -76,23 +76,23 @@
 <div class="row">
 <div>
 <label>Amount</label>
-<input type="text" name="amount" value="{{ plan.amount if plan else '' }}" required placeholder="50.00">
+<input type="text" name="amount" value="{{ plan.amount if plan else '' }}" required placeholder="50.00" aria-label="Amount">
 </div>
 <div>
 <label>Currency</label>
-<input type="text" name="currency" value="{{ plan.currency if plan else 'EUR' }}" style="width:80px">
+<input type="text" name="currency" value="{{ plan.currency if plan else 'EUR' }}" style="width:80px" aria-label="Currency">
 </div>
 <div>
 <label>Period Start</label>
-<input type="date" name="period_start">
+<input type="date" name="period_start" aria-label="Period Start">
 </div>
 <div>
 <label>Period End</label>
-<input type="date" name="period_end">
+<input type="date" name="period_end" aria-label="Period End">
 </div>
 </div>
 <label>Notes (optional)</label>
-<input type="text" name="notes" placeholder="e.g. Bank transfer ref #1234">
+<input type="text" name="notes" placeholder="e.g. Bank transfer ref #1234" aria-label="Notes (optional)">
 <button type="submit">Confirm Payment Received</button>
 </form>
 </div>

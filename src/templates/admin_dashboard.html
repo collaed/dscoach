@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin Dashboard</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -12,35 +12,50 @@
 .actions .reset{background:#333}
 input[type=password]{padding:.3rem;border:1px solid #333;border-radius:4px;background:#0f3460;color:#fff;font-size:.8rem;width:100px}
 .bar{background:#0f3460;border-radius:4px;height:8px;margin-top:.2rem}
+.admin-wrap{padding:0 1rem}
+.admin-table .who small{color:var(--muted);font-size:.8rem}
+.actions button{min-height:36px;min-width:36px}
+@media (max-width:768px),(pointer:coarse){.actions button{min-height:44px;min-width:44px}}
+@media (max-width:700px){
+  .admin-table thead{position:absolute;left:-9999px}
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td{display:block;width:100%}
+  .admin-table tr{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.8rem;padding:.4rem .2rem}
+  .admin-table td{border:0;padding:.35rem .75rem}
+  .admin-table td[data-label]::before{content:attr(data-label);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.1rem}
+  .actions button{min-height:44px;min-width:44px}
+  input[type=password]{min-height:44px;width:140px}
+}
 .bar-fill{height:100%;border-radius:4px;background:#e94560}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">👑 Admin Dashboard</span>
+<h1 class="title"><span aria-hidden="true">👑</span> Admin Dashboard</h1>
 <div class="menu-bar">
-<a href="/coach" style="padding:.4rem .7rem;border:1px solid var(--accent);border-radius:var(--radius);font-size:.85rem">🏠 Coach View</a>
+<a href="/coach" style="padding:.4rem .7rem;border:1px solid var(--accent);border-radius:var(--radius);font-size:.85rem"><span aria-hidden="true">🏠</span> Coach View</a>
 <a href="/admin/support" style="padding:.4rem .7rem;border:1px solid var(--accent);border-radius:var(--radius);font-size:.85rem">🆘 Support Messages</a>
-<a href="/admin/coach/add" style="padding:.4rem .7rem;border:1px solid var(--accent);border-radius:var(--radius);font-size:.85rem">➕ Add Coach</a>
+<a href="/admin/coach/add" style="padding:.4rem .7rem;border:1px solid var(--accent);border-radius:var(--radius);font-size:.85rem"><span aria-hidden="true">➕</span> Add Coach</a>
 <a href="/logout" style="padding:.4rem .7rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--muted)">Logout</a>
 </div>
 </nav>
+<div class="admin-wrap">
 <h2>Coaches ({{ coaches|length }})</h2>
-<table>
-<tr><th>Name</th><th>Status</th><th>Coachees</th><th>Total Tasks</th><th>7-day Activity</th><th>Actions</th></tr>
+<table class="admin-table">
+<thead><tr><th>Name</th><th>Status</th><th>Coachees</th><th>Total Tasks</th><th>7-day Activity</th><th>Actions</th></tr></thead>
+<tbody>
 {% for co in coaches %}
 <tr>
-<td>
+<td class="who" data-label="Name">
 <strong>{{ co.name }}</strong><br>
-<span style="color:#888;font-size:.8rem">@{{ co.username }} · since {{ co.created_at }}</span>
+<small>@{{ co.username }} · since {{ (co.created_at|string)[:10] }}</small>
 {% if co.is_admin %}<span class="badge admin">admin</span>{% endif %}
 </td>
-<td><span class="badge {% if co.status=='active' %}ok{% else %}warn{% endif %}">{{ co.status }}</span></td>
-<td>{{ co.coachee_count }}</td>
-<td>{{ co.task_count }}</td>
-<td>
+<td data-label="Status"><span class="badge {% if co.status=='active' %}ok{% else %}warn{% endif %}">{{ co.status }}</span></td>
+<td data-label="Coachees">{{ co.coachee_count }}</td>
+<td data-label="Total tasks">{{ co.task_count }}</td>
+<td data-label="7-day activity">
 <span style="font-size:.8rem">{{ co.tasks_7d }} tasks · {{ co.notes_7d }} notes · {{ co.logins_7d }} logins</span>
 <div class="bar"><div class="bar-fill" style="width:{{ [co.tasks_7d + co.notes_7d, 100]|min }}%"></div></div>
 </td>
-<td class="actions">
+<td class="actions" data-label="Actions">
 {% if not co.is_admin %}
 <form method="post" action="/admin/coach/{{ co.id }}/freeze">
     {{ csrf_field() }}
@@ -48,18 +63,20 @@ input[type=password]{padding:.3rem;border:1px solid #333;border-radius:4px;backg
 </form>
 <form method="post" action="/admin/coach/{{ co.id }}/delete" onsubmit="return confirm('DELETE coach {{ co.name }} and ALL their data?')">
     {{ csrf_field() }}
-<button type="submit" class="delete">🗑️</button>
+<button type="submit" class="delete" aria-label="Delete coach {{ co.name }}" title="Delete coach"><span aria-hidden="true">🗑️</span></button>
 </form>
 <form method="post" action="/admin/coach/{{ co.id }}/reset-password" style="display:flex;gap:.2rem">
     {{ csrf_field() }}
-<input type="password" name="new_password" placeholder="New pw" required>
-<button type="submit" class="reset">🔑</button>
+<input type="password" name="new_password" placeholder="New password" required autocomplete="new-password" aria-label="New password for {{ co.name }}">
+<button type="submit" class="reset" aria-label="Set new password for {{ co.name }}" title="Set new password"><span aria-hidden="true">🔑</span></button>
 </form>
 {% else %}
-<span style="color:#888;font-size:.8rem">—</span>
+<span style="color:var(--muted);font-size:.8rem">—</span>
 {% endif %}
 </td>
 </tr>
 {% endfor %}
+</tbody>
 </table>
+</div>
 </body></html>

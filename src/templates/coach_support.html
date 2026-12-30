@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Support</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -7,14 +7,14 @@
 .badge.resolved{background:var(--ok-subtle);color:var(--ok)}
 .msg-reply{margin-top:.5rem;padding:.5rem;background:var(--input);border-radius:var(--radius-sm);border-left:3px solid var(--ok)}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 <div class="section" style="max-width:600px;margin:0 auto">
 <h2>Support</h2>
 <p class="muted" style="margin-bottom:1rem">Send a message to the administrator. Your last 10 actions will be automatically included for context.</p>
 <form method="post">
     {{ csrf_field() }}
-<textarea name="message" placeholder="Describe your issue or question..." required></textarea>
+<textarea name="message" placeholder="Describe your issue or question..." required aria-label="Describe your issue or question..."></textarea>
 <button type="submit">Send Message</button>
 </form>
 </div>

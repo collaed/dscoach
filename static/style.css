@@ -5,8 +5,10 @@
 
 /* ── Tokens ── */
 :root {
-  --accent: #e94560;
+  --accent: #ee4d68;
   --accent-hover: #ff6b81;
+  --accent-btn: #cc3150;        /* button/badge fill: white text passes 4.5:1 */
+  --accent-btn-hover: #d63a58;
   --accent-subtle: rgba(233, 69, 96, 0.08);
   --bg: #0f0f1a;
   --bg-elevated: #161625;
@@ -16,14 +18,14 @@
   --input-focus: #1a1a3a;
   --text: #eaeaf0;
   --text-secondary: #a0a0b8;
-  --muted: #6b6b80;
+  --muted: #8f8fa6;
   --border: rgba(255, 255, 255, 0.06);
   --border-strong: rgba(255, 255, 255, 0.12);
   --ok: #10b981;
   --ok-subtle: rgba(16, 185, 129, 0.1);
   --warn: #f59e0b;
   --warn-subtle: rgba(245, 158, 11, 0.1);
-  --danger: #ef4444;
+  --danger: #f65b5b;
   --danger-subtle: rgba(239, 68, 68, 0.1);
   --radius: 10px;
   --radius-sm: 6px;
@@ -57,12 +59,14 @@ body.theme-noir {
 
   /* grey text hierarchy */
   --text: #d8d8d8;
-  --text-secondary: #a9a9a9;
-  --muted: #767676;
+  --text-secondary: #bdbdbd;
+  --muted: #9a9a9a;
 
   /* single crimson accent, used sparingly (buttons/icons/wordmark, never small body text) */
   --accent: #b3153a;
   --accent-hover: #d02348;
+  --accent-btn: #b3153a;
+  --accent-btn-hover: #d02348;
   --accent-subtle: rgba(179, 21, 58, 0.10);
 
   /* hairline borders, flatter elevation */
@@ -209,7 +213,7 @@ button, .btn {
   justify-content: center;
   gap: 0.4rem;
   padding: 0.55rem 1.1rem;
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #fff;
   border: none;
   border-radius: var(--radius-sm);
@@ -222,7 +226,7 @@ button, .btn {
   letter-spacing: 0.01em;
 }
 button:hover, .btn:hover {
-  background: var(--accent-hover);
+  background: var(--accent-btn-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
 }
@@ -342,7 +346,7 @@ button.small, a.btn.small { font-size: 0.78rem; padding: 0.3rem 0.6rem; margin: 
   position: absolute;
   top: 4px;
   right: -2px;
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #fff;
   font-size: 0.6rem;
   padding: 1px 5px;
@@ -515,7 +519,7 @@ details[open] summary { color: var(--accent); margin-bottom: 0.5rem; }
 }
 .menu-dropdown .sep { border-top: 1px solid var(--border); margin: 0.3rem 0; }
 .menu-dropdown .badge-count {
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #fff;
   padding: 1px 6px;
   border-radius: 10px;
@@ -601,3 +605,42 @@ details[open] summary { color: var(--accent); margin-bottom: 0.5rem; }
 /* ── Utility transitions ── */
 .fade-in { animation: fadeIn 0.3s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Page title in the nav bar (h1 styled like the old span) ── */
+nav h1.title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+@media (max-width: 600px) { nav h1.title { font-size: 0.95rem; } }
+
+/* ── Focus: visible on the dark theme for keyboard users ── */
+a:focus-visible, button:focus-visible, .tab:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+/* ── Touch targets: at least 44x44 on phones/tablets and touch screens ── */
+@media (max-width: 768px), (pointer: coarse) {
+  nav a, .menu-group > button, .menu-dropdown a, .menu-dropdown button,
+  button, .btn, button.small, a.btn.small, .quick button, .fbtn {
+    min-height: 44px;
+  }
+  nav a { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 44px; justify-content: center; }
+  .menu-dropdown a, .menu-dropdown button { min-height: 44px; }
+  .tab { display: flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+  .quick input, .quick select, input[type=text], input[type=password], input[type=date],
+  input[type=time], input[type=number], input[type=email], select { min-height: 44px; }
+  .login-footer a { display: inline-block; padding: 0.8rem 0.6rem; }
+  .login-footer .sep { margin: 0; }
+  .quick button { min-width: 44px; }
+}
+
+/* ── Tab bar: fade the edge that has more tabs (see ui.js) ── */
+.tabs {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+}
+.tabs.can-scroll-start { --fade-start: 36px; }
+.tabs.can-scroll-end { --fade-end: 36px; }
+
+.login-footer a { display: inline-block; padding: 0.8rem 0.6rem; }
+.login-footer { padding-top: 0.6rem; }

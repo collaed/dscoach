@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Initial Setup</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -10,9 +10,9 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 <p class="text-center muted" style="margin-bottom:1.5rem">Create the coach account</p>
 <form method="post">
     {{ csrf_field() }}
-<label>Display Name</label><input type="text" name="name" required>
-<label>Username</label><input type="text" name="username" required>
-<label>Password</label><input type="password" name="password" required>
+<label>Display Name</label><input type="text" name="name" required aria-label="Display Name">
+<label>Username</label><input type="text" name="username" required aria-label="Username">
+<label>Password</label><input autocomplete="new-password" type="password" name="password" required aria-label="Password">
 <label>Your Timezone</label>
 <select name="timezone" id="tz-select"></select>
 <button type="submit" style="width:100%">Create Coach Account</button>

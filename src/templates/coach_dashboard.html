@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coach Dashboard</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -19,40 +19,40 @@
 </style>
 </head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <div class="menu-bar">
 <div class="menu-group">
-<button onclick="toggleMenu(this)">📋 {{ t('nav.tasks') }}</button>
+<button onclick="toggleMenu(this)"><span aria-hidden="true">📋</span> {{ t('nav.tasks') }}</button>
 <div class="menu-dropdown">
-<a href="/coach/tasks">📋 {{ t('nav.manage_tasks') }}</a>
-<a href="/coach/rewards">🎁 {{ t('nav.rewards') }}</a>
-<a href="/coach/contract-sections">🧩 {{ t('nav.contract_sections') }}</a>
-<a href="/coach/grading">📝 {{ t('nav.grade_submissions') }}{% if ungraded_total %}<span class="badge-count">{{ ungraded_total }}</span>{% endif %}</a>
-<a href="/coach/conditioning">🧠 {{ t('nav.conditioning') }}</a>
-<a href="/coach/rituals">🕯️ {{ t('nav.rituals') }}</a>
-<a href="/coach/automations">⚡ {{ t('nav.automations') }}</a>
-<a href="/coach/week-plan">📅 {{ t('nav.week_plan') }}</a>
-<a href="/coach/onboarding">🎓 {{ t('nav.onboarding') }}</a>
+<a href="/coach/tasks"><span aria-hidden="true">📋</span> {{ t('nav.manage_tasks') }}</a>
+<a href="/coach/rewards"><span aria-hidden="true">🎁</span> {{ t('nav.rewards') }}</a>
+<a href="/coach/contract-sections"><span aria-hidden="true">🧩</span> {{ t('nav.contract_sections') }}</a>
+<a href="/coach/grading"><span aria-hidden="true">📝</span> {{ t('nav.grade_submissions') }}{% if ungraded_total %}<span class="badge-count">{{ ungraded_total }}</span>{% endif %}</a>
+<a href="/coach/conditioning"><span aria-hidden="true">🧠</span> {{ t('nav.conditioning') }}</a>
+<a href="/coach/rituals"><span aria-hidden="true">🕯️</span> {{ t('nav.rituals') }}</a>
+<a href="/coach/automations"><span aria-hidden="true">⚡</span> {{ t('nav.automations') }}</a>
+<a href="/coach/week-plan"><span aria-hidden="true">📅</span> {{ t('nav.week_plan') }}</a>
+<a href="/coach/onboarding"><span aria-hidden="true">🎓</span> {{ t('nav.onboarding') }}</a>
 </div>
 </div>
 <div class="menu-group">
-<button onclick="toggleMenu(this)">🔍 {{ t('nav.insights') }}</button>
+<button onclick="toggleMenu(this)"><span aria-hidden="true">🔍</span> {{ t('nav.insights') }}</button>
 <div class="menu-dropdown">
-<a href="/coach/analyze">🔍 {{ t('nav.analyze_text') }}</a>
-<a href="/coach/audit">🔒 {{ t('nav.audit_log') }}</a>
+<a href="/coach/analyze"><span aria-hidden="true">🔍</span> {{ t('nav.analyze_text') }}</a>
+<a href="/coach/audit"><span aria-hidden="true">🔒</span> {{ t('nav.audit_log') }}</a>
 </div>
 </div>
 <div class="menu-group">
-<button onclick="toggleMenu(this)">⚙️ {{ t('nav.settings') }}</button>
+<button onclick="toggleMenu(this)"><span aria-hidden="true">⚙️</span> {{ t('nav.settings') }}</button>
 <div class="menu-dropdown">
-<a href="/coach/settings">⚙️ {{ t('nav.account') }}</a>
-<a href="/coach/branding">🎨 {{ t('nav.branding') }}</a>
-<a href="/coach/photo-validation-settings">📷 {{ t('photo_validation.title') }}</a>
+<a href="/coach/settings"><span aria-hidden="true">⚙️</span> {{ t('nav.account') }}</a>
+<a href="/coach/branding"><span aria-hidden="true">🎨</span> {{ t('nav.branding') }}</a>
+<a href="/coach/photo-validation-settings"><span aria-hidden="true">📷</span> {{ t('photo_validation.title') }}</a>
 <a href="/coach/support">🆘 {{ t('nav.support') }}</a>
-{% if session.get('is_admin') %}<div class="sep"></div><a href="/admin">👑 {{ t('nav.admin_panel') }}</a>{% endif %}
+{% if session.get('is_admin') %}<div class="sep"></div><a href="/admin"><span aria-hidden="true">👑</span> {{ t('nav.admin_panel') }}</a>{% endif %}
 </div>
 </div>
-<a href="/coach/help">❓ {{ t('nav.help') }}</a>
+<a href="/coach/help"><span aria-hidden="true">❓</span> {{ t('nav.help') }}</a>
 <a href="/lang/{% if lang == 'fr' %}en{% else %}fr{% endif %}" style="font-size:.8rem;padding:.3rem .5rem">{% if lang == 'fr' %}EN{% else %}FR{% endif %}</a>
 <a href="/coach/coachee/add">{{ t('nav.add_coachee') }}</a>
 <a href="/logout" style="color:var(--muted);border-color:var(--border)">{{ t('nav.logout') }}</a>
@@ -102,26 +102,26 @@
 <span class="badge {% if cc.engagement >= 70 %}ok{% elif cc.engagement >= 40 %}warn{% else %}danger{% endif %}">{{ cc.engagement }}% engaged</span>
 {% if cc.days_inactive >= 3 %}<span class="badge danger">{{ cc.days_inactive }}d inactive</span>{% endif %}
 {% if cc.payment.status != 'none' %}
-<span class="badge {% if cc.payment.status == 'green' %}ok{% elif cc.payment.status == 'yellow' %}warn{% elif cc.payment.status == 'orange' %}warn{% else %}danger{% endif %}" style="{% if cc.payment.status == 'orange' %}background:rgba(249,115,22,0.15);color:#f97316{% endif %}">💳 {{ cc.payment.status }}{% if cc.payment.periods_late > 0 %} ({{ cc.payment.periods_late }} late){% endif %}</span>
+<span class="badge {% if cc.payment.status == 'green' %}ok{% elif cc.payment.status == 'yellow' %}warn{% elif cc.payment.status == 'orange' %}warn{% else %}danger{% endif %}" style="{% if cc.payment.status == 'orange' %}background:rgba(249,115,22,0.15);color:#f97316{% endif %}"><span aria-hidden="true">💳</span> {{ cc.payment.status }}{% if cc.payment.periods_late > 0 %} ({{ cc.payment.periods_late }} late){% endif %}</span>
 {% endif %}
 </div>
 </a>
 <div class="quick" onclick="event.stopPropagation()">
 <form method="post" action="/coach/quick-note/{{ cc.id }}">
     {{ csrf_field() }}
-<input type="text" name="content" placeholder="Quick note..." required>
-<button type="submit">💬</button>
+<input type="text" name="content" placeholder="Quick note..." required aria-label="Quick note...">
+<button type="submit" aria-label="Add quick note" title="Add quick note"><span aria-hidden="true">💬</span></button>
 </form>
 <form method="post" action="/coach/quick-ack/{{ cc.id }}">
     {{ csrf_field() }}
-<select name="ack_type"><option value="positive">👍</option><option value="negative">👎</option></select>
-<input type="text" name="description" placeholder="Ack..." required style="width:80px">
-<button type="submit">✓</button>
+<select name="ack_type" aria-label="Ack type"><option value="positive">👍</option><option value="negative">👎</option></select>
+<input type="text" name="description" placeholder="Ack..." required style="width:80px" aria-label="Ack...">
+<button type="submit" aria-label="Add acknowledgement" title="Add acknowledgement"><span aria-hidden="true">✓</span></button>
 </form>
-<a href="/coach/coachee/{{ cc.id }}/summary" style="font-size:0.78rem;padding:0.3rem 0.55rem;border:1px solid var(--border-strong);border-radius:4px;color:var(--muted);display:inline-flex;align-items:center">📊</a>
-{% if cc.days_inactive >= 3 %}<form method="post" action="/coach/nudge/{{ cc.id }}">{{ csrf_field() }}<button type="submit" class="small" style="margin:0;background:var(--warn)">👋 Nudge</button></form>{% endif %}
-{% if cc.payment.status not in ['none','green'] %}<form method="post" action="/coach/coachee/{{ cc.id }}/quick-pay">{{ csrf_field() }}<button type="submit" class="small" style="margin:0;background:#10b981">💳 Confirm</button></form>{% endif %}
-{% if cc.payment.status != 'none' %}<a href="/coach/coachee/{{ cc.id }}/payments" style="font-size:0.78rem;padding:0.3rem 0.55rem;border:1px solid var(--border-strong);border-radius:4px;color:var(--muted);display:inline-flex;align-items:center">💳</a>{% endif %}
+<a href="/coach/coachee/{{ cc.id }}/summary" style="font-size:0.78rem;padding:0.3rem 0.55rem;border:1px solid var(--border-strong);border-radius:4px;color:var(--muted);display:inline-flex;align-items:center" aria-label="Weekly summary" title="Weekly summary"><span aria-hidden="true">📊</span></a>
+{% if cc.days_inactive >= 3 %}<form method="post" action="/coach/nudge/{{ cc.id }}">{{ csrf_field() }}<button type="submit" class="small" style="margin:0;background:var(--warn)"><span aria-hidden="true">👋</span> Nudge</button></form>{% endif %}
+{% if cc.payment.status not in ['none','green'] %}<form method="post" action="/coach/coachee/{{ cc.id }}/quick-pay">{{ csrf_field() }}<button type="submit" class="small" style="margin:0;background:#10b981"><span aria-hidden="true">💳</span> Confirm</button></form>{% endif %}
+{% if cc.payment.status != 'none' %}<a href="/coach/coachee/{{ cc.id }}/payments" style="font-size:0.78rem;padding:0.3rem 0.55rem;border:1px solid var(--border-strong);border-radius:4px;color:var(--muted);display:inline-flex;align-items:center" aria-label="Payments" title="Payments"><span aria-hidden="true">💳</span></a>{% endif %}
 </div>
 </div>
 </div>

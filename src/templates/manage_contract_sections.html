@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contract Sections</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
 .warn-adapt{background:var(--danger-subtle);color:var(--danger);border:1px solid var(--danger);border-radius:var(--radius-sm);padding:.4rem .6rem;font-size:.8rem;margin:.3rem 0}
 .sec-body{max-height:120px;overflow:auto;white-space:pre-wrap;font-size:.82rem;color:var(--muted);background:var(--input);padding:.5rem;border-radius:var(--radius-sm);margin:.4rem 0}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 <h2>🧩 Contract Section Library</h2>
 {{ flash_block }}
@@ -16,9 +16,9 @@
 <form method="post">
     {{ csrf_field() }}
 <input type="hidden" name="action" value="create">
-<label>Title</label><input type="text" name="title" required maxlength="200">
+<label>Title</label><input type="text" name="title" required maxlength="200" aria-label="Title">
 <label>Category</label>
-<select name="category">
+<select name="category" aria-label="Category">
 <option value="foundation">Foundation</option>
 <option value="roles">Roles</option>
 <option value="consent">Consent</option>
@@ -32,7 +32,7 @@
 <option value="custom" selected>Custom</option>
 </select>
 <label>Body <span class="muted small">(supports {{ '{{coach_name}}, {{name}}, {{safe_word}}' }} and other merge vars)</span></label>
-<textarea name="body" rows="8" required></textarea>
+<textarea name="body" rows="8" required aria-label="Body (supports {{ '{{coach_name}}, {{name}}, {{safe_word}}' }} and other merge vars)"></textarea>
 <button type="submit">Add Section</button>
 </form>
 </div>

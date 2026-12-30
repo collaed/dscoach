@@ -1,6 +1,6 @@
 {% extends "coachee_base.html" if "coachee_base.html" is defined else "" %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang|default('en') }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,21 +36,21 @@
 <h3>New Submission</h3>
 <form method="post" action="/me/writing/submit">
     {{ csrf_field() }}
-<input type="text" name="title" placeholder="Title (optional)">
-<textarea name="content" placeholder="Write your poem or entry here..." required style="min-height:200px;font-family:Georgia,serif"></textarea>
+<input type="text" name="title" placeholder="Title (optional)" aria-label="Title (optional)">
+<textarea name="content" placeholder="Write your poem or entry here..." required style="min-height:200px;font-family:Georgia,serif" aria-label="Write your poem or entry here..."></textarea>
 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:0.4rem">
-<select name="work_type" style="width:auto;font-size:0.84rem">
+<select name="work_type" style="width:auto;font-size:0.84rem" aria-label="Work type">
 <option value="poem">Poem</option>
 <option value="prose">Prose</option>
 <option value="reflection">Reflection</option>
 <option value="freeform">Freeform</option>
 </select>
-<input type="text" name="tags" placeholder="Tags (comma-separated)" style="flex:1;font-size:0.84rem">
+<input type="text" name="tags" placeholder="Tags (comma-separated)" style="flex:1;font-size:0.84rem" aria-label="Tags (comma-separated)">
 </div>
 {% if constraints %}
 <div style="margin-top:0.5rem">
 <label style="font-size:0.84rem;color:var(--muted)">Responding to constraint:</label>
-<select name="constraint_id" style="font-size:0.84rem">
+<select name="constraint_id" style="font-size:0.84rem" aria-label="Responding to constraint">
 <option value="">— None —</option>
 {% for con in constraints %}
 <option value="{{ con.id }}">{{ con.constraint_type|capitalize }}: {{ con.constraint_value[:50] }}</option>
@@ -61,7 +61,7 @@
 {% if collections %}
 <div style="margin-top:0.5rem">
 <label style="font-size:0.84rem;color:var(--muted)">Add to collection:</label>
-<select name="collection_id" style="font-size:0.84rem">
+<select name="collection_id" style="font-size:0.84rem" aria-label="Add to collection">
 <option value="">— None —</option>
 {% for col in collections %}
 <option value="{{ col.id }}">{{ col.title }}</option>

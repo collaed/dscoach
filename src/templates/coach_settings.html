@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Settings</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -9,14 +9,14 @@
 @media(max-width:600px){.feature-grid{grid-template-columns:1fr}}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 {{ flash_block }}
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 
 <div class="section" style="max-width:600px;margin:0 auto 1rem">
 <h3>Display Name</h3>
 <form method="post"><input type="hidden" name="action" value="name">
     {{ csrf_field() }}
-<input type="text" name="name" value="{{ coach.name }}" required>
+<input type="text" name="name" value="{{ coach.name }}" required aria-label="Name">
 <button type="submit">Update Name</button>
 </form>
 </div>
@@ -25,9 +25,9 @@
 <h3>Change Password</h3>
 <form method="post" onsubmit="if(this.new_password.value!==this.new_password2.value){alert('Passwords do not match');return false}"><input type="hidden" name="action" value="password">
     {{ csrf_field() }}
-<label>Current Password</label><input type="password" name="old_password" required>
-<label>New Password</label><input type="password" name="new_password" required>
-<label>Confirm New Password</label><input type="password" name="new_password2" required>
+<label>Current Password</label><input autocomplete="current-password" type="password" name="old_password" required aria-label="Current Password">
+<label>New Password</label><input autocomplete="new-password" type="password" name="new_password" required aria-label="New Password">
+<label>Confirm New Password</label><input autocomplete="new-password" type="password" name="new_password2" required aria-label="Confirm New Password">
 <button type="submit">Change Password</button>
 </form>
 </div>

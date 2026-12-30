@@ -98,5 +98,5 @@ def test_noir_css_tokens_present_in_stylesheet():
     with open(css_path) as f:
         css = f.read()
     assert "body.theme-noir" in css
-    for token in ("#1a1a1a", "#d8d8d8", "#a9a9a9", "#b3153a"):
+    for token in ("#1a1a1a", "#d8d8d8", "#bdbdbd", "#b3153a"):
         assert token in css

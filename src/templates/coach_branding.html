@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branding & Settings</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -7,14 +7,14 @@
 .hint{color:var(--muted);font-size:.8rem}
 img.logo-preview{max-width:200px;max-height:80px;margin-top:.5rem;border-radius:var(--radius-sm)}
 </style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 <div class="section" style="max-width:600px;margin:0 auto">
 <h2>Branding & Settings</h2>
 <form method="post">
     {{ csrf_field() }}
 <label>Logo (PNG/JPG, will be resized)</label>
-<input type="file" accept="image/*" onchange="resizeLogo(this)" style="font-size:.85rem">
+<input type="file" accept="image/*" onchange="resizeLogo(this)" style="font-size:.85rem" aria-label="Logo (PNG/JPG, will be resized)">
 <input type="hidden" name="logo_data" id="logo-data">
 {% if coach.has_logo %}<br><img src="/coach/logo" class="logo-preview">{% endif %}
 <button type="button" onclick="applyNoirPreset()" class="secondary" style="margin-bottom:.6rem">🖤 Noir (community dark) preset</button>
@@ -36,7 +36,7 @@ img.logo-preview{max-width:200px;max-height:80px;margin-top:.5rem;border-radius:
 <strong>Preview</strong><br>This is how cards will look.
 </div>
 <label>Telegram Bot Token</label>
-<input type="text" name="telegram_bot_token" value="{{ coach.telegram_bot_token or '' }}" placeholder="123456:ABC-DEF...">
+<input type="text" name="telegram_bot_token" value="{{ coach.telegram_bot_token or '' }}" placeholder="123456:ABC-DEF..." aria-label="Telegram Bot Token">
 <div class="hint">Create a bot via <a href="https://t.me/BotFather" target="_blank">@BotFather</a>, paste the token here. Set each coachee's Chat ID in their settings.</div>
 <button type="submit">Save Branding</button>
 </form>

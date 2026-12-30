@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DSCoaching — Sign In</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -67,17 +67,17 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
 <div class="login-wrapper">
 <div class="login-card">
   <div class="login-header">
-    <div class="logo">🔐</div>
+    <div class="logo"><span aria-hidden="true">🔐</span></div>
     <h1>DSCoaching</h1>
     <p>Sign in to your account</p>
   </div>
   {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
   <form method="post">
     {{ csrf_field() }}
-    <label>Username</label>
-    <input type="text" name="username" required autocomplete="username" autofocus>
-    <label>Password</label>
-    <input type="password" name="password" required autocomplete="current-password">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required autocomplete="username" autofocus>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required autocomplete="current-password">
     <button type="submit">Sign In</button>
   </form>
   <div class="login-footer">
