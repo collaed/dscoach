@@ -34,6 +34,8 @@
 | `DB_NAME` | `coaching` |
 | `SECRET_KEY` | Flask session signing key (stored in GitHub Secrets for CI) |
 | `PORT` | `8000` |
+| `ADMIN_INITIAL_PASSWORD` | Optional. Password for the `ecb` admin, used only when that account is first created. Startup never resets an existing password. |
+| `DEMO_SEED_PASSWORD` | Optional, dev only. Creates the `Kitsune`/`severin` demo accounts with this password if missing. Never set in production. |
 | `LINTELLO_URL` | `http://172.19.0.1:34927`: the bridge from ecb.pm to Lintello on fides, which runs the AI features on free providers |
 | `LINTELLO_KEY` | The bridge's key for this app: `/root/claude/dashboard/proxy/lintello-dscoaching.key` on fides |
 | `LINTELLO_DATA` | Optional. `no_training` (default): coachees' data only goes to providers that declare they do not train on it. `any`: every provider |
