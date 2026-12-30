@@ -193,7 +193,7 @@ Docker container on ecb.pm (Hetzner VPS) behind Caddy reverse proxy:
 - Networks: `db` (postgres access) + `web` (Caddy access)
 - URL: `https://dscoaching.ecb.pm/`
 - Env: `DB_ENGINE=postgresql`, `DB_HOST=postgres`, `DB_NAME=coaching`
-- Seeded accounts: `ecb/ecbF3T` (admin), `Kitsune/Goddess` (coach), `severin/ecbS3V` (coachee)
+- Seeded accounts: `ecb` (admin), `Kitsune` (coach), `severin` (coachee)
 - Auto-deploy: push to main → CI quality gates → manual approval → SSH deploy → health check
 - Rebuild: tar codebase → scp → `docker build` → `docker stop/rm` → `docker run` → `docker network connect web`
 

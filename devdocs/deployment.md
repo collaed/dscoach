@@ -7,7 +7,7 @@
 | Component | Detail |
 |-----------|--------|
 | VPS | ecb.pm (178.104.101.76), Hetzner |
-| Container | `coaching` (image `coaching-coaching:latest`) |
+| Container | `coaching` (image `coaching-phase2:lintello`: `coaching-phase2` plus the Lintello change; previous container kept as `coaching-before-lintello`) |
 | Database | Shared `postgres` container (PostgreSQL 16), DB name `coaching`, user `coaching` |
 | Networks | `db` (postgres access) + `web` (Caddy access) |
 | Caddy site | `/opt/caddy/sites/coaching.caddy` → `reverse_proxy coaching:8000` |
@@ -18,9 +18,9 @@
 
 | Username | Password | Role |
 |----------|----------|------|
-| `ecb` | `ecbF3T` | Admin + Coach |
-| `Kitsune` | `Goddess` | Coach |
-| `severin` | `ecbS3V` | Coachee (under Kitsune) |
+| `ecb` | not published | Admin + Coach |
+| `Kitsune` | not published | Coach |
+| `severin` | not published | Coachee (under Kitsune) |
 
 ### Environment Variables (set in `docker run`)
 
@@ -155,7 +155,7 @@ flask --app src/app run --debug --no-reload
 
 # Or with local PostgreSQL via Docker Compose
 docker-compose up  # starts app + postgres
-# Uses DATABASE_URL=postgresql+psycopg2://coaching:coaching_pwd_2026@postgres:5432/coaching
+# Uses DATABASE_URL=postgresql+psycopg2://coaching:<password>@postgres:5432/coaching
 # Visit http://localhost:8080
 ```
 

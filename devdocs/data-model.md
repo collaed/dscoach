@@ -8,9 +8,9 @@ All schema lives in `src/models.py` as SQLAlchemy Core `Table()` definitions. Sc
 
 | Username | Password | Role | Notes |
 |----------|----------|------|-------|
-| `ecb` | `ecbF3T` | Admin + Coach | Created/updated on every startup |
-| `Kitsune` | `Goddess` | Coach | Demo coach account |
-| `severin` | `ecbS3V` | Coachee | Linked to Kitsune |
+| `ecb` | not published | Admin + Coach | Created/updated on every startup |
+| `Kitsune` | not published | Coach | Demo coach account |
+| `severin` | not published | Coachee | Linked to Kitsune |
 
 Password storage: `sha256(plaintext.encode()).hexdigest()` — no salt (historical; migration to argon2id planned in Phase 2).
 
