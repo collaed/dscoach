@@ -24,7 +24,7 @@ def _add_coachee(client, username="protosub"):
 
 
 def test_default_protocol_mode_is_relaxed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.connect() as conn:
@@ -33,7 +33,7 @@ def test_default_protocol_mode_is_relaxed(client):
 
 
 def test_coach_can_set_formal_mode_and_it_is_logged(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
 
     resp = client.post(f"/coach/coachee/{cid}/protocol-mode", data={"mode": "formal"})
@@ -51,7 +51,7 @@ def test_coach_can_set_formal_mode_and_it_is_logged(client):
 
 
 def test_coach_can_switch_back_to_relaxed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/protocol-mode", data={"mode": "formal"})
     client.post(f"/coach/coachee/{cid}/protocol-mode", data={"mode": "relaxed"})
@@ -65,7 +65,7 @@ def test_coach_can_switch_back_to_relaxed(client):
 
 
 def test_non_owning_coach_cannot_set_protocol_mode(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(
         "/admin/coach/add",
@@ -79,7 +79,7 @@ def test_non_owning_coach_cannot_set_protocol_mode(client):
 
 
 def test_coachee_dashboard_shows_formal_badge_when_formal(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/protocol-mode", data={"mode": "formal"})
     client.get("/logout")
@@ -90,7 +90,7 @@ def test_coachee_dashboard_shows_formal_badge_when_formal(client):
 
 
 def test_coachee_dashboard_hides_formal_badge_when_relaxed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     _add_coachee(client)
     client.get("/logout")
 
@@ -100,7 +100,7 @@ def test_coachee_dashboard_hides_formal_badge_when_relaxed(client):
 
 
 def test_note_submitted_in_formal_mode_is_tagged(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/protocol-mode", data={"mode": "formal"})
     client.get("/logout")
@@ -117,7 +117,7 @@ def test_note_submitted_in_formal_mode_is_tagged(client):
 
 
 def test_note_submitted_in_relaxed_mode_is_tagged_relaxed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.get("/logout")
 

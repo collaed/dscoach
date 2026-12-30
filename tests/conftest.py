@@ -9,6 +9,7 @@ import pytest
 
 # Set env before any app imports
 os.environ["DB_ENGINE"] = "sqlite"
+os.environ["ADMIN_INITIAL_PASSWORD"] = "test-admin-pw"
 os.environ["SECRET_KEY"] = "test-secret-key-for-testing"
 os.environ["ATTACHMENTS_DIR"] = "/tmp/test_attachments"
 
@@ -42,7 +43,7 @@ def client(app):
 @pytest.fixture()
 def coach_session(client):
     """Logged-in coach session (ecb admin)."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     return client
 
 

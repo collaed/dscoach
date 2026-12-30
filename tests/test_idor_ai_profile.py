@@ -5,7 +5,7 @@ belongs to the logged-in coach, same as every other per-coachee route.
 
 def _setup_two_coaches_and_coachee(client):
     """Admin creates coachA + coachB; coachA creates a coachee. Returns the coachee id."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/admin/coach/add",
         data={"username": "coachA", "password": "pass123", "name": "Coach A", "timezone": "UTC"},

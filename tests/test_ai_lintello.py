@@ -89,7 +89,7 @@ def test_falls_back_to_cloudflare_when_lintello_is_unreachable(lintello, monkeyp
 
 
 def test_coach_text_analyzer_uses_the_configured_backend(client, lintello):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/admin/coach/add",
         data={"username": "coachA", "password": "pass123", "name": "Coach A", "timezone": "UTC"},

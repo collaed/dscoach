@@ -59,7 +59,7 @@ def _count_assignments(coachee_id, due_date):
 
 def _setup_coachee(client):
     """Create a coachee with early unveil time so reserves trigger."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={

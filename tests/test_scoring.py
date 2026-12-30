@@ -36,7 +36,7 @@ def _create_template(coach_id=1, is_reserve=0, points=0, proof_pct=0, title="Sco
 
 
 def _setup_coachee(client, username="scoretest"):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -250,7 +250,7 @@ def test_excusing_a_missed_task_reverses_the_penalty(client):
     client.get("/me")  # -> missed, -5 points
 
     client.get("/logout")
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(f"/coach/task/{tid}/excuse", data={"coachee_id": "1"})
 
     with engine.connect() as conn:
@@ -283,7 +283,7 @@ def test_excusing_twice_does_not_double_reverse(client):
     client.get("/me")
 
     client.get("/logout")
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(f"/coach/task/{tid}/excuse", data={"coachee_id": "1"})
     client.post(f"/coach/task/{tid}/excuse", data={"coachee_id": "1"})  # second attempt: already excused
 
@@ -299,7 +299,7 @@ def test_editing_coachee_settings_preserves_week_start_preference(client):
     key in coachee.features the form doesn't itself manage)."""
     _setup_coachee(client)
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post("/coach/coachee/1/week-start", data={"week_start": "sun"})
     client.post(
         "/coach/coachee/1/edit",

@@ -31,7 +31,7 @@ def _yesterday_utc():
 
 
 def test_daily_ritual_with_no_log_is_marked_missed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -54,7 +54,7 @@ def test_daily_ritual_with_no_log_is_marked_missed(client):
 
 
 def test_daily_ritual_already_completed_is_not_overwritten(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -85,7 +85,7 @@ def test_daily_ritual_already_completed_is_not_overwritten(client):
 
 
 def test_weekday_only_ritual_not_due_on_a_weekend_is_not_missed(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     yesterday = datetime.now(ZoneInfo("UTC")).date() - timedelta(days=1)
@@ -113,7 +113,7 @@ def test_weekday_only_ritual_not_due_on_a_weekend_is_not_missed(client):
 
 
 def test_detection_is_idempotent_across_repeated_loads(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -146,7 +146,7 @@ def test_detection_is_idempotent_across_repeated_loads(client):
 
 
 def test_ritual_missed_trigger_fires_configured_auto_rule(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -174,7 +174,7 @@ def test_ritual_missed_trigger_fires_configured_auto_rule(client):
 
 
 def test_ritual_miss_detection_skipped_while_unavailable(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -197,7 +197,7 @@ def test_missed_ritual_does_not_count_as_completed_today(client):
     """A row with status='missed' must never be mistaken for a completion."""
     from automation import _ritual_status_today
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -220,7 +220,7 @@ def test_missed_ritual_does_not_count_as_completed_today(client):
 
 
 def test_coach_dashboard_shows_rituals_missed_badge(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -233,6 +233,6 @@ def test_coach_dashboard_shows_rituals_missed_badge(client):
     client.get("/me")  # triggers the miss detection for yesterday
     client.get("/logout")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.get("/coach")
     assert b"rituals missed" in resp.data

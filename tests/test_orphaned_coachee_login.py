@@ -13,7 +13,7 @@ from sqlalchemy import text
 
 
 def test_login_with_orphaned_coach_does_not_500(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -43,7 +43,7 @@ def test_login_with_orphaned_coach_does_not_500(client):
 
 
 def test_login_with_correct_password_on_frozen_coach_shows_frozen_message(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/admin/coach/add",
         data={"username": "freezeme", "password": "pass123", "name": "Freeze Me", "timezone": "UTC"},

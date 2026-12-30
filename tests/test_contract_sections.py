@@ -61,7 +61,7 @@ def test_seeding_is_idempotent_across_init_db_calls(client):
 
 
 def test_coach_can_create_own_section(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post("/coach/contract-sections", data={"action": "create", "title": "My Section", "body": "Hello {{name}}"})
     engine = get_engine()
     with engine.connect() as conn:
@@ -70,7 +70,7 @@ def test_coach_can_create_own_section(client):
 
 
 def test_coach_can_clone_a_default(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     engine = get_engine()
     with engine.connect() as conn:
         default_id = conn.execute(text("SELECT id FROM contract_section WHERE coach_id IS NULL LIMIT 1")).scalar()
@@ -83,7 +83,7 @@ def test_coach_can_clone_a_default(client):
 
 
 def test_coach_cannot_delete_a_system_default(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     engine = get_engine()
     with engine.connect() as conn:
         default_id = conn.execute(text("SELECT id FROM contract_section WHERE coach_id IS NULL LIMIT 1")).scalar()
@@ -94,7 +94,7 @@ def test_coach_cannot_delete_a_system_default(client):
 
 
 def test_non_owning_coach_cannot_delete_or_update_anothers_section(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post("/coach/contract-sections", data={"action": "create", "title": "Private A", "body": "x"})
     client.post(
         "/admin/coach/add",
@@ -118,7 +118,7 @@ def test_non_owning_coach_cannot_delete_or_update_anothers_section(client):
 
 
 def test_draft_assemble_merges_coach_name_and_coachee_name(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(
         "/coach/contract-sections",
@@ -138,7 +138,7 @@ def test_draft_assemble_merges_coach_name_and_coachee_name(client):
 
 
 def test_draft_save_updates_contract_text_and_versions_old_one(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -159,7 +159,7 @@ def test_draft_save_updates_contract_text_and_versions_old_one(client):
 
 
 def test_checked_sample_tasks_create_task_templates_unchecked_do_not(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.connect() as conn:
@@ -194,7 +194,7 @@ def test_deleting_coach_cleans_up_private_section_tasks(client):
     cleanup, this would FK-violate (Postgres) or silently orphan (SQLite) on
     delete. Covers the same bug class as BUG-017, one hop further out.
     """
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/admin/coach/add",
         data={"username": "victimcoach", "password": "pass123", "name": "Victim Coach", "timezone": "UTC"},
@@ -213,7 +213,7 @@ def test_deleting_coach_cleans_up_private_section_tasks(client):
         )
     client.get("/logout")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post(f"/admin/coach/{victim_coach_id}/delete")
     assert resp.status_code == 302
 
@@ -227,7 +227,7 @@ def test_deleting_coach_cleans_up_private_section_tasks(client):
 
 
 def test_non_owning_coach_cannot_draft_for_anothers_coachee(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(
         "/admin/coach/add",

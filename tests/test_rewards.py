@@ -43,7 +43,7 @@ def _grant_points(coachee_id, points):
 
 
 def test_coach_can_create_and_toggle_reward(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     rid = _add_reward(client)
     engine = get_engine()
     with engine.connect() as conn:
@@ -57,7 +57,7 @@ def test_coach_can_create_and_toggle_reward(client):
 
 
 def test_inactive_reward_hidden_from_coachee_dashboard(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     _add_coachee(client)
     rid = _add_reward(client, title="Hidden reward")
     client.post("/coach/rewards", data={"action": "toggle", "reward_id": str(rid)})
@@ -69,7 +69,7 @@ def test_inactive_reward_hidden_from_coachee_dashboard(client):
 
 
 def test_redeem_with_sufficient_balance_creates_pending_request_without_deducting(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=10)
     _grant_points(cid, 15)
@@ -93,7 +93,7 @@ def test_redeem_with_sufficient_balance_creates_pending_request_without_deductin
 
 
 def test_redeem_with_insufficient_balance_is_rejected(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=100)
     _grant_points(cid, 5)
@@ -109,7 +109,7 @@ def test_redeem_with_insufficient_balance_is_rejected(client):
 
 
 def test_coach_approval_spends_the_score_as_currency(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=10)
     _grant_points(cid, 15)
@@ -119,7 +119,7 @@ def test_coach_approval_spends_the_score_as_currency(client):
     client.post(f"/me/reward/{rid}/redeem")
     client.get("/logout")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     engine = get_engine()
     with engine.connect() as conn:
         rrid = conn.execute(text("SELECT id FROM reward_redemption WHERE coachee_id=:c"), {"c": cid}).scalar()
@@ -136,7 +136,7 @@ def test_coach_approval_spends_the_score_as_currency(client):
 
 
 def test_coach_approval_rejected_if_balance_dropped_since_request(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=10)
     _grant_points(cid, 15)
@@ -149,7 +149,7 @@ def test_coach_approval_rejected_if_balance_dropped_since_request(client):
     # Balance drops below the reward cost before the coach gets to it.
     _grant_points(cid, -10)
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     engine = get_engine()
     with engine.connect() as conn:
         rrid = conn.execute(text("SELECT id FROM reward_redemption WHERE coachee_id=:c"), {"c": cid}).scalar()
@@ -165,7 +165,7 @@ def test_coach_approval_rejected_if_balance_dropped_since_request(client):
 
 
 def test_coach_can_deny_without_spending_anything(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=10)
     _grant_points(cid, 15)
@@ -175,7 +175,7 @@ def test_coach_can_deny_without_spending_anything(client):
     client.post(f"/me/reward/{rid}/redeem")
     client.get("/logout")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     engine = get_engine()
     with engine.connect() as conn:
         rrid = conn.execute(text("SELECT id FROM reward_redemption WHERE coachee_id=:c"), {"c": cid}).scalar()
@@ -191,7 +191,7 @@ def test_coach_can_deny_without_spending_anything(client):
 
 
 def test_non_owning_coach_cannot_approve_or_deny(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     rid = _add_reward(client, cost=10)
     _grant_points(cid, 15)
@@ -217,7 +217,7 @@ def test_non_owning_coach_cannot_approve_or_deny(client):
 
 
 def test_coachee_cannot_redeem_another_coachs_reward(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     _grant_points(cid, 100)
     client.post(

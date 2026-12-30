@@ -56,7 +56,7 @@ def test_admin_dashboard_requires_auth(client):
 
 
 def test_login_as_coach(client):
-    resp = client.post("/login", data={"username": "ecb", "password": "ecbF3T"}, follow_redirects=False)
+    resp = client.post("/login", data={"username": "ecb", "password": "test-admin-pw"}, follow_redirects=False)
     assert resp.status_code == 302
     assert "/coach" in resp.headers["Location"]
 

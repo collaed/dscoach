@@ -47,7 +47,7 @@ def _add_coachee_with_overdue_task(client, username="unavailsub"):
 
 
 def test_coachee_can_declare_and_end_unavailability(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
     client.get("/logout")
 
@@ -72,7 +72,7 @@ def test_coachee_can_declare_and_end_unavailability(client):
 
 
 def test_unavailable_dashboard_shows_banner(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     _add_coachee_with_overdue_task(client)
     client.get("/logout")
 
@@ -84,7 +84,7 @@ def test_unavailable_dashboard_shows_banner(client):
 
 
 def test_overdue_task_is_not_frozen_while_unavailable(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
     client.get("/logout")
 
@@ -101,7 +101,7 @@ def test_overdue_task_is_not_frozen_while_unavailable(client):
 
 
 def test_overdue_task_is_frozen_normally_once_available(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
     client.get("/logout")
 
@@ -115,7 +115,7 @@ def test_overdue_task_is_frozen_normally_once_available(client):
 
 
 def test_coach_can_declare_and_end_unavailability_on_behalf(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
 
     resp = client.post(f"/coach/coachee/{cid}/unavailable", data={"note": "sick"})
@@ -133,7 +133,7 @@ def test_coach_can_declare_and_end_unavailability_on_behalf(client):
 
 
 def test_non_owning_coach_cannot_declare_unavailability(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
     client.post(
         "/admin/coach/add",
@@ -147,7 +147,7 @@ def test_non_owning_coach_cannot_declare_unavailability(client):
 
 
 def test_expired_unavailability_no_longer_pauses_freeze(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee_with_overdue_task(client)
     engine = get_engine()
     with engine.begin() as conn:

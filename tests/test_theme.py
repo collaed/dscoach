@@ -4,7 +4,7 @@ import os
 
 
 def _setup_coachee(client, username="themetest"):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -22,13 +22,13 @@ def _setup_coachee(client, username="themetest"):
 
 
 def test_default_theme_is_default_for_a_fresh_coach(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     html = client.get("/coach/settings").data.decode()
     assert 'class="font-clean theme-default"' in html
 
 
 def test_toggling_theme_updates_body_class_and_persists(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.get("/theme/noir")
     html = client.get("/coach/settings").data.decode()
     assert "theme-noir" in html
@@ -45,17 +45,17 @@ def test_toggling_theme_updates_body_class_and_persists(client):
 def test_theme_preference_survives_a_fresh_login(client):
     """Setting it, logging out, and logging back in should restore it from the DB row,
     not reset to default (same pattern as font_pref)."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.get("/theme/noir")
     client.get("/logout")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     html = client.get("/coach/settings").data.decode()
     assert "theme-noir" in html
 
 
 def test_invalid_theme_value_is_ignored(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.get("/theme/noir")
     client.get("/theme/not-a-real-theme")  # should be rejected, not applied
     html = client.get("/coach/settings").data.decode()
@@ -71,13 +71,13 @@ def test_coachee_can_set_their_own_theme_independently(client):
 
     # Coach's own preference is untouched.
     client.get("/logout")
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     coach_html = client.get("/coach/settings").data.decode()
     assert "theme-default" in coach_html
 
 
 def test_noir_theme_toggle_rendered_on_both_settings_screens(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     assert "/theme/noir" in client.get("/coach/settings").data.decode()
 
     _setup_coachee(client)
@@ -86,7 +86,7 @@ def test_noir_theme_toggle_rendered_on_both_settings_screens(client):
 
 
 def test_noir_branding_preset_button_present(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     html = client.get("/coach/branding").data.decode()
     assert "applyNoirPreset" in html
     assert "#b3153a" in html

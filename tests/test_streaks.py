@@ -6,7 +6,7 @@ from datetime import date, timedelta
 def _setup_coachee_with_tasks(client, due_date, statuses):
     """Helper: create coachee, tasks with given statuses on due_date."""
     # Login as coach
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     # Create coachee
     client.post(
         "/coach/coachee/add",
@@ -90,7 +90,7 @@ def test_streak_resets_on_any_missed(client):
 def test_streak_no_tasks_yesterday_no_change(client):
     """No tasks assigned yesterday → streak unchanged (stays 0)."""
     # Create coachee but no tasks for yesterday
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={

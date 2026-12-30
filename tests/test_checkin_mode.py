@@ -27,7 +27,7 @@ def _add_coachee(client, username="checkinsub"):
 
 
 def test_default_checkin_mode_is_optional(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.connect() as conn:
@@ -36,7 +36,7 @@ def test_default_checkin_mode_is_optional(client):
 
 
 def test_coach_can_set_checkin_mode(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     resp = client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "required"})
     assert resp.status_code == 302
@@ -47,7 +47,7 @@ def test_coach_can_set_checkin_mode(client):
 
 
 def test_invalid_checkin_mode_falls_back_to_optional(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "bogus"})
     engine = get_engine()
@@ -57,7 +57,7 @@ def test_invalid_checkin_mode_falls_back_to_optional(client):
 
 
 def test_non_owning_coach_cannot_set_checkin_mode(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(
         "/admin/coach/add",
@@ -71,7 +71,7 @@ def test_non_owning_coach_cannot_set_checkin_mode(client):
 
 
 def test_rewarded_mode_awards_points_on_checkin(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "rewarded"})
     engine = get_engine()
@@ -91,7 +91,7 @@ def test_rewarded_mode_awards_points_on_checkin(client):
 
 
 def test_optional_mode_awards_no_points_on_checkin(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:
@@ -109,7 +109,7 @@ def test_optional_mode_awards_no_points_on_checkin(client):
 
 
 def test_required_mode_penalizes_missed_day_once(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "required"})
     engine = get_engine()
@@ -134,7 +134,7 @@ def test_required_mode_penalizes_missed_day_once(client):
 
 
 def test_required_mode_skips_penalty_when_checkin_happened_yesterday(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "required"})
     client.get("/logout")
@@ -159,7 +159,7 @@ def test_required_mode_skips_penalty_when_checkin_happened_yesterday(client):
 
 
 def test_required_mode_skipped_while_unavailable(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/checkin-mode", data={"mode": "required"})
     client.post(f"/coach/coachee/{cid}/unavailable", data={"note": "away"})

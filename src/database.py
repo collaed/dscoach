@@ -4,9 +4,9 @@ Supports MySQL (Wasmer Edge), PostgreSQL (Docker dev), and SQLite (tests).
 Backend is selected via DATABASE_URL env var or constructed from DB_* vars.
 """
 
-import hashlib
 import json
 import os
+import secrets
 
 from models import coach, contract_section, contract_section_task, metadata
 from sqlalchemy import create_engine, text
@@ -92,16 +92,30 @@ def init_db():
     _seed_contract_library(engine)
 
 
+def _seed_hash(pw: str) -> str:
+    """Hash a seed password the same way the app hashes new passwords.
+
+    Called by: _seed_admin() and _seed_demo_users() only. Imports helpers
+    lazily because helpers imports this module.
+    """
+    from helpers import _hash_password
+
+    return _hash_password(pw)
+
+
 def _seed_admin(engine: Engine):
     """Ensure the ecb admin account exists.
 
     Called by: init_db() only, on every startup — idempotent (updates the
     row if it already exists rather than erroring). This is what guarantees
     the /login screen always has at least one working admin account, even on
-    a brand-new empty database. Also seeds the Kitsune/severin demo pair via
-    _seed_demo_users() unless DB_ENGINE=sqlite (tests) or SKIP_DEMO_SEED is set.
+    a brand-new empty database. The password is taken from ADMIN_INITIAL_PASSWORD
+    and is only used when the account is created; an existing account keeps its
+    password (it is never reset here). Without that variable a new admin gets a
+    random password nobody knows, so set it or reset the password from the shell.
+    Demo users are only seeded when DEMO_SEED_PASSWORD is set (see _seed_demo_users).
     """
-    ecb_hash = hashlib.sha256(b"ecbF3T").hexdigest()
+    ecb_hash = _seed_hash(os.environ.get("ADMIN_INITIAL_PASSWORD") or secrets.token_urlsafe(24))
     with engine.begin() as conn:
         result = conn.execute(coach.select().where(coach.c.username == "ecb"))
         row = result.fetchone()
@@ -116,7 +130,7 @@ def _seed_admin(engine: Engine):
                 )
             )
         else:
-            conn.execute(coach.update().where(coach.c.username == "ecb").values(is_admin=1, password_hash=ecb_hash))
+            conn.execute(coach.update().where(coach.c.username == "ecb").values(is_admin=1))
 
         # Ensure at least one admin exists
         result = conn.execute(text("SELECT COUNT(*) FROM coach WHERE is_admin=1"))
@@ -125,7 +139,7 @@ def _seed_admin(engine: Engine):
 
     # Only seed demo users in non-test environments
     url = _build_url()
-    if not url.startswith("sqlite://") and not os.environ.get("SKIP_DEMO_SEED"):
+    if not url.startswith("sqlite://") and os.environ.get("DEMO_SEED_PASSWORD"):
         _seed_demo_users(engine)
 
 
@@ -217,15 +231,14 @@ def _seed_demo_users(engine: Engine):
     """Seed demo coach (Kitsune) and coachee (severin).
 
     Called by: _seed_admin() only, and only against a real (non-SQLite)
-    database with demo-seeding not explicitly disabled. Exists so a fresh
-    Docker/local-dev deploy has a working coach+coachee pair to log into and
-    click around the /coach and /me screens without manually registering.
-    Not used in production seeding (SKIP_DEMO_SEED should be set there).
+    database when DEMO_SEED_PASSWORD is set; both accounts get that password
+    when created. Existing accounts are never touched. Exists so a local-dev
+    deploy has a working coach+coachee pair to click around /coach and /me.
+    Never set it in production.
     """
     from models import coachee
 
-    kitsune_hash = hashlib.sha256(b"Goddess").hexdigest()
-    severin_hash = hashlib.sha256(b"ecbS3V").hexdigest()
+    kitsune_hash = severin_hash = _seed_hash(os.environ["DEMO_SEED_PASSWORD"])
 
     with engine.begin() as conn:
         # Create coach Kitsune
@@ -241,8 +254,6 @@ def _seed_demo_users(engine: Engine):
                     is_admin=0,
                 )
             )
-        else:
-            conn.execute(coach.update().where(coach.c.username == "Kitsune").values(password_hash=kitsune_hash))
 
         # Get Kitsune's ID for coachee FK
         result = conn.execute(coach.select().where(coach.c.username == "Kitsune"))
@@ -263,8 +274,6 @@ def _seed_demo_users(engine: Engine):
                     timezone="Europe/Brussels",
                 )
             )
-        else:
-            conn.execute(coachee.update().where(coachee.c.username == "severin").values(password_hash=severin_hash))
 
 
 def reset_engine():

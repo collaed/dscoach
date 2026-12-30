@@ -14,7 +14,7 @@ def _count_rows(table):
 def _setup_coach_with_full_data(client):
     """Create a non-admin coach with a coachee and data in every related table."""
     # Login as admin
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
 
     # Create target coach (will be deleted)
     client.post(
@@ -108,7 +108,7 @@ def test_delete_coach_cascades_all_data(client):
     assert _count_rows("weekly_summary") >= 1
 
     # Delete the victim coach as admin
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post("/admin/coach/2/delete", follow_redirects=False)
     assert resp.status_code == 302
 
@@ -131,7 +131,7 @@ def test_delete_coach_cascades_all_data(client):
 
 def test_cannot_delete_admin_coach(client):
     """Admin coach (ecb) cannot be deleted."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post("/admin/coach/1/delete", follow_redirects=False)
     assert resp.status_code == 302
     # ecb still exists
@@ -140,7 +140,7 @@ def test_cannot_delete_admin_coach(client):
 
 def test_delete_coach_with_no_coachees(client):
     """Deleting a coach with no coachees doesn't error."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/admin/coach/add",
         data={"username": "empty", "password": "pass123", "name": "Empty Coach", "timezone": "UTC"},
@@ -216,7 +216,7 @@ def test_delete_coach_leaves_zero_orphans_in_every_table(client):
         assert _count_rows(tbl.name) >= 1, f"seed failed for {tbl.name}"
 
     # Delete the victim coach as admin.
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post("/admin/coach/2/delete", follow_redirects=False)
     assert resp.status_code == 302
 

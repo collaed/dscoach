@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 
 def test_audit_failure_is_printed_not_swallowed(client, capsys):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
 
     with client.application.app_context():
         from helpers import _audit
@@ -20,7 +20,7 @@ def test_audit_failure_is_printed_not_swallowed(client, capsys):
 
 
 def test_mood_sparkline_failure_is_printed_and_returns_empty(client, capsys):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
 
     with client.application.app_context():
         from automation import _mood_sparkline
@@ -37,7 +37,7 @@ def test_mood_sparkline_failure_is_printed_and_returns_empty(client, capsys):
 
 
 def test_photo_validation_failure_is_printed_not_swallowed(client, capsys):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={

@@ -33,7 +33,7 @@ def _this_monday():
 
 
 def test_coach_can_set_weekly_designation(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     resp = client.post(f"/coach/coachee/{cid}/weekly-designation", data={"designation": "green"})
     assert resp.status_code == 302
@@ -48,7 +48,7 @@ def test_coach_can_set_weekly_designation(client):
 
 
 def test_setting_designation_twice_updates_not_duplicates(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/weekly-designation", data={"designation": "green"})
     client.post(f"/coach/coachee/{cid}/weekly-designation", data={"designation": "red"})
@@ -61,7 +61,7 @@ def test_setting_designation_twice_updates_not_duplicates(client):
 
 
 def test_invalid_designation_value_is_rejected(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/weekly-designation", data={"designation": "purple"})
 
@@ -72,7 +72,7 @@ def test_invalid_designation_value_is_rejected(client):
 
 
 def test_non_owning_coach_cannot_set_designation(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(
         "/admin/coach/add",
@@ -86,7 +86,7 @@ def test_non_owning_coach_cannot_set_designation(client):
 
 
 def test_coachee_dashboard_shows_current_designation(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     client.post(f"/coach/coachee/{cid}/weekly-designation", data={"designation": "yellow"})
     client.get("/logout")
@@ -97,7 +97,7 @@ def test_coachee_dashboard_shows_current_designation(client):
 
 
 def test_coachee_dashboard_shows_nothing_when_undesignated(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     _add_coachee(client)
     client.get("/logout")
 
@@ -113,14 +113,14 @@ def test_weekly_summary_screen_renders_a_working_designation_form_action(client)
     this since it bypasses the template entirely, found only by driving the real
     rendered form (caught via a Playwright walkthrough).
     """
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     resp = client.get(f"/coach/coachee/{cid}/summary")
     assert f'action="/coach/coachee/{cid}/weekly-designation"'.encode() in resp.data
 
 
 def test_weekly_summary_screen_shows_history(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     cid = _add_coachee(client)
     engine = get_engine()
     with engine.begin() as conn:

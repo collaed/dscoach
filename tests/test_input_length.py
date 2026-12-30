@@ -31,7 +31,7 @@ def test_register_accepts_normal_length_input(client):
 
 
 def test_add_coachee_rejects_oversized_username(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post(
         "/coach/coachee/add",
         data={
@@ -51,7 +51,7 @@ def test_add_coachee_rejects_oversized_username(client):
 
 
 def test_add_coachee_accepts_normal_length_input(client):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     resp = client.post(
         "/coach/coachee/add",
         data={

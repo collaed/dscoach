@@ -5,7 +5,7 @@ import json
 
 def _full_setup(client):
     """Create coach + coachee + task + conditioning for route coverage."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -114,7 +114,7 @@ class TestPublicRoutes:
 class TestCoachRoutes:
     def test_coach_get_routes(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
 
         routes_200 = [
             "/coach",
@@ -137,13 +137,13 @@ class TestCoachRoutes:
             assert resp.status_code == 200, f"GET {path} returned {resp.status_code}"
 
     def test_coach_coachee_not_found(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/coach/coachee/999")
         assert resp.status_code == 404
 
     def test_coach_edit_coachee(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/coachee/1/edit",
             data={
@@ -163,13 +163,13 @@ class TestCoachRoutes:
 
     def test_coach_save_context(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/coachee/1/context", data={"context_text": "Some notes"}, follow_redirects=False)
         assert resp.status_code == 302
 
     def test_coach_profile_prompt(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/coach/coachee/1/profile-prompt")
         assert resp.status_code == 200
         data = json.loads(resp.data)
@@ -177,7 +177,7 @@ class TestCoachRoutes:
 
     def test_coach_save_profile(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/coachee/1/profile",
             data=json.dumps({"text": "Alice is disciplined"}),
@@ -187,13 +187,13 @@ class TestCoachRoutes:
 
     def test_coach_reset_password(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/coachee/1/reset-password", data={"new_password": "newpass"}, follow_redirects=False)
         assert resp.status_code == 302
 
     def test_coach_task_review(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/task/1/review",
             data={
@@ -207,7 +207,7 @@ class TestCoachRoutes:
 
     def test_coach_template_edit(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/template/1/edit",
             data={
@@ -222,25 +222,25 @@ class TestCoachRoutes:
 
     def test_coach_template_delete(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/template/1/delete", follow_redirects=False)
         assert resp.status_code == 302
 
     def test_coach_pin_note(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/note/1/pin", follow_redirects=False)
         assert resp.status_code == 302
 
     def test_coach_quick_note(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/quick-note/1", data={"content": "Quick msg"}, follow_redirects=False)
         assert resp.status_code == 302
 
     def test_coach_quick_ack(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/quick-ack/1", data={"ack_type": "positive", "description": "Nice"}, follow_redirects=False
         )
@@ -253,14 +253,14 @@ class TestCoachRoutes:
         client.post("/me/goal", data={"title": "Run 5k", "description": "Monthly"})
         client.get("/logout")
         # Review as coach
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/goal/1", data={"status": "approved", "coach_notes": "Go for it"}, follow_redirects=False
         )
         assert resp.status_code == 302
 
     def test_coach_settings_change_features(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/coach/settings",
             data={
@@ -272,13 +272,13 @@ class TestCoachRoutes:
         assert resp.status_code == 302
 
     def test_coach_support_post(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post("/coach/support", data={"message": "Need help"}, follow_redirects=False)
         assert resp.status_code == 302
 
     def test_library_search(self, client):
         _full_setup(client)
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/coach/library-search")
         assert resp.status_code == 200
         assert resp.content_type.startswith("application/json")
@@ -368,12 +368,12 @@ class TestCoacheeRoutes:
 
 class TestAdminRoutes:
     def test_admin_dashboard(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/admin")
         assert resp.status_code == 200
 
     def test_admin_add_coach(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.post(
             "/admin/coach/add",
             data={
@@ -387,7 +387,7 @@ class TestAdminRoutes:
         assert resp.status_code == 302
 
     def test_admin_freeze_coach(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         # Add a non-admin coach first
         client.post(
             "/admin/coach/add",
@@ -402,7 +402,7 @@ class TestAdminRoutes:
         assert resp.status_code == 302
 
     def test_admin_reset_coach_password(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         client.post(
             "/admin/coach/add",
             data={
@@ -416,12 +416,12 @@ class TestAdminRoutes:
         assert resp.status_code == 302
 
     def test_admin_support(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/admin/support")
         assert resp.status_code == 200
 
     def test_admin_delete_coach(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         client.post(
             "/admin/coach/add",
             data={
@@ -449,7 +449,7 @@ class TestAuthorization:
             assert "/login" in resp.headers["Location"]
 
     def test_coach_cannot_access_coachee_routes(self, client):
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         resp = client.get("/me")
         assert resp.status_code == 302
         assert "/login" in resp.headers["Location"]
@@ -487,7 +487,7 @@ class TestAuthorization:
 
     def test_frozen_coach_cannot_login(self, client):
         # Create and freeze a coach
-        client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+        client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
         client.post(
             "/admin/coach/add",
             data={

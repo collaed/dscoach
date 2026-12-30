@@ -25,7 +25,7 @@ def _set_coachee_features(features_dict):
 
 def _setup_coachee(client):
     """Create a coachee."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={

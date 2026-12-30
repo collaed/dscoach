@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 def _setup_with_overdue_tasks(client, num_overdue=2):
     """Create coachee with tasks that have frozen_after in the past."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -118,7 +118,7 @@ def test_resets_streak_on_miss(client):
 
 def test_does_nothing_before_freeze_time(client):
     """Tasks with future frozen_after → no change."""
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={

@@ -42,7 +42,7 @@ def _create_template(coach_id=1, is_reserve=0, recur_days=None, proof_pct=0, tit
 
 
 def _setup_coachee(client, username="prooftest"):
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/coachee/add",
         data={
@@ -119,7 +119,7 @@ def test_rolled_on_manual_create_and_assign_path(client):
     """routes_coach.py's manage_tasks 'create new template + assign' handler."""
     _setup_coachee(client)
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/tasks",
         data={
@@ -142,7 +142,7 @@ def test_rolled_on_assign_from_library_path(client):
     _setup_coachee(client)
     tmpl_id = _create_template(proof_pct=100, title="Library Task")
 
-    client.post("/login", data={"username": "ecb", "password": "ecbF3T"})
+    client.post("/login", data={"username": "ecb", "password": "test-admin-pw"})
     client.post(
         "/coach/tasks",
         data={"action": "assign_library", "template_id": str(tmpl_id), "coachee_ids": ["1"]},
