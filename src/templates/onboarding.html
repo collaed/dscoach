@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Onboarding Sequence</title>
 <link rel="stylesheet" href="/static/style.css">
-</head><body class="font-{{ font_pref }}">
+</head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <a href="/coach">← Dashboard</a>
 </nav>
 {{ flash_block }}
@@ -20,20 +20,20 @@
 <div class="row">
 <div>
 <label>Day (0 = first login, 1 = next day, ...)</label>
-<select name="day_offset" required>
+<select name="day_offset" required aria-label="Day (0 = first login, 1 = next day, ...)">
 {% for i in range(8) %}<option value="{{ i }}">Day {{ i }}{% if i == 0 %} (first login){% endif %}</option>{% endfor %}
 </select>
 </div>
 <div>
 <label>Task Template (optional)</label>
-<select name="template_id">
+<select name="template_id" aria-label="Task Template (optional)">
 <option value="">— No task —</option>
 {% for t in templates %}<option value="{{ t.id }}">{{ t.title }}</option>{% endfor %}
 </select>
 </div>
 </div>
 <label>Note to send (optional, supports mail-merge)</label>
-<textarea name="note_text" placeholder="Welcome {{name}}! Today is your first day. Here's what to expect..." style="min-height:70px"></textarea>
+<textarea name="note_text" placeholder="Welcome {{name}}! Today is your first day. Here's what to expect..." style="min-height:70px" aria-label="Note to send (optional, supports mail-merge)"></textarea>
 <button type="submit">Add Step</button>
 </form>
 </div>
@@ -51,8 +51,7 @@
 {% if s.task_title %}<span class="badge info">📋 {{ s.task_title }}</span>{% endif %}
 {% if s.note_text %}<br><span style="font-size:0.82rem;color:var(--text-secondary);font-style:italic">💬 {{ s.note_text[:120] }}{% if s.note_text|length > 120 %}...{% endif %}</span>{% endif %}
 </div>
-<form method="post" style="margin:0"><input type="hidden" name="action" value="delete"><input type="hidden" name="step_id" value="{{ s.id }}"><button type="submit" class="small secondary" style="margin:0">✕</button></form>
-    {{ csrf_field() }}
+<form method="post" style="margin:0"><input type="hidden" name="action" value="delete"><input type="hidden" name="step_id" value="{{ s.id }}"><button type="submit" class="small secondary" style="margin:0">✕</button>{{ csrf_field() }}</form>
 </div>
 {% endfor %}
 </div>

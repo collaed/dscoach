@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang|default('en') }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,7 @@
     {{ csrf_field() }}
 <div>
 <label style="font-size:0.8rem;color:var(--muted)">Type</label>
-<select name="constraint_type" style="font-size:0.84rem">
+<select name="constraint_type" style="font-size:0.84rem" aria-label="Type">
 <option value="subject">Subject</option>
 <option value="theme">Theme</option>
 <option value="word">Word</option>
@@ -42,11 +42,11 @@
 </div>
 <div style="flex:1;min-width:200px">
 <label style="font-size:0.8rem;color:var(--muted)">Value</label>
-<input type="text" name="constraint_value" placeholder="e.g. 'Write about loss' or 'Include the word: mirror'" required>
+<input type="text" name="constraint_value" placeholder="e.g. 'Write about loss' or 'Include the word: mirror'" required aria-label="Value">
 </div>
 <div>
 <label style="font-size:0.8rem;color:var(--muted)">Active date (optional)</label>
-<input type="date" name="active_date" style="font-size:0.84rem">
+<input type="date" name="active_date" style="font-size:0.84rem" aria-label="Active date (optional)">
 </div>
 <button type="submit" style="font-size:0.84rem">Assign</button>
 </form>
@@ -58,10 +58,10 @@
 <form method="post" action="/coach/coachee/{{ coachee.id }}/writing/collection" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:end">
     {{ csrf_field() }}
 <div style="flex:1;min-width:200px">
-<input type="text" name="title" placeholder="Collection title" required>
+<input type="text" name="title" placeholder="Collection title" required aria-label="Collection title">
 </div>
 <div style="flex:2;min-width:200px">
-<input type="text" name="description" placeholder="Description (optional)">
+<input type="text" name="description" placeholder="Description (optional)" aria-label="Description (optional)">
 </div>
 <button type="submit" style="font-size:0.84rem">Create</button>
 </form>
@@ -97,10 +97,10 @@
 
 <form method="post" action="/coach/coachee/{{ coachee.id }}/writing/{{ w.id }}/note" style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center">
     {{ csrf_field() }}
-<input type="text" name="coach_notes" placeholder="Add note..." value="{{ w.coach_notes or '' }}" style="flex:1;min-width:150px;font-size:0.82rem">
-<input type="text" name="tags" placeholder="Tags" value="{{ w.tags or '' }}" style="width:120px;font-size:0.82rem">
+<input type="text" name="coach_notes" placeholder="Add note..." value="{{ w.coach_notes or '' }}" style="flex:1;min-width:150px;font-size:0.82rem" aria-label="Add note...">
+<input type="text" name="tags" placeholder="Tags" value="{{ w.tags or '' }}" style="width:120px;font-size:0.82rem" aria-label="Tags">
 {% if collections %}
-<select name="collection_id" style="font-size:0.82rem;width:auto">
+<select name="collection_id" style="font-size:0.82rem;width:auto" aria-label="Collection id">
 <option value="">— Collection —</option>
 {% for col in collections %}
 <option value="{{ col.id }}" {% if w.collection_id == col.id %}selected{% endif %}>{{ col.title }}</option>

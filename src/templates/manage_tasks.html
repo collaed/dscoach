@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manage Tasks</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -11,8 +11,8 @@
 .lib-item:hover{border-color:var(--accent)}
 .lib-item.selected{border-color:var(--accent);background:var(--input)}
 .lib-item .usage{color:var(--muted);font-size:.8rem}
-</style></head><body class="font-{{ font_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+</style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 <h2>Task Management</h2>
 
@@ -39,20 +39,20 @@
 <label>Title</label><input type="text" name="title" required id="task-title">
 <label>Description <span class="muted small">(supports {{name}}, {{streak}}, {{level}}, {{grade_avg}}, {{day_of_week}})</span></label><textarea name="description" id="task-desc" placeholder="e.g. Good morning {{name}}. Today, on {{day_of_week}}, you will..."></textarea>
 <label>Category</label>
-<select name="category">
+<select name="category" aria-label="Category">
 <option value="mental">Mental</option>
 <option value="physical">Physical</option>
 <option value="emotional">Emotional</option>
 <option value="admin">Admin</option>
 </select>
 <label>Difficulty</label>
-<select name="difficulty">
+<select name="difficulty" aria-label="Difficulty">
 <option value="easy">Easy</option>
 <option value="medium" selected>Medium</option>
 <option value="hard">Hard</option>
 </select>
 <label>Recurrence</label>
-<select name="recurrence">
+<select name="recurrence" aria-label="Recurrence">
 <option value="once">One-time</option>
 <option value="daily">Daily</option>
 <option value="weekly">Weekly</option>
@@ -64,7 +64,7 @@
 <div class="row" style="margin-top:.6rem">
 <div>
 <label>Auto-recur every N days (0 = none)</label>
-<input type="number" name="recur_days" value="0" min="0">
+<input type="number" name="recur_days" value="0" min="0" aria-label="Auto-recur every N days (0 = none)">
 </div>
 <div class="check" style="margin-top:1.4rem">
 <input type="checkbox" name="recur_approx" id="recur_approx" value="1">
@@ -83,16 +83,23 @@
 <input type="checkbox" name="photo_validate" id="photo_validate" value="1">
 <label for="photo_validate" style="margin:0;color:var(--accent)">📷 AI photo validation</label>
 </div>
+<p class="muted small" style="margin:0 0 .2rem">📷 AI photo validation = <em>if</em> a photo is submitted, spend an AI call checking it. Proof demand chance below = the chance <em>this occurrence</em> demands a photo at all — distinct settings, use either or both.</p>
+<label for="proof_pct">Proof demand chance % <span class="muted small">(0 = never, 100 = always; recurring tasks work best well under 100%)</span></label>
+<input type="range" name="proof_pct" id="proof_pct" min="0" max="100" value="0" step="5"
+  oninput="document.getElementById('proof_pct_val').textContent=this.value+'%'">
+<span id="proof_pct_val" class="muted small">0%</span>
+<label for="points">Points <span class="muted small">(may be negative, for a task you're meant to avoid)</span></label>
+<input type="number" name="points" id="points" value="0" step="1">
 <label>Tags <span class="muted small">(comma-separated, e.g. morning,mindset,discipline)</span></label>
-<input type="text" name="tags" placeholder="morning, mindset, discipline">
+<input type="text" name="tags" placeholder="morning, mindset, discipline" aria-label="Tags (comma-separated, e.g. morning,mindset,discipline)">
 <div id="assign-section">
-<label>Due Date (optional)</label><input type="date" name="due_date">
+<label>Due Date (optional)</label><input type="date" name="due_date" aria-label="Due Date (optional)">
 <label>Assign to</label>
 <div style="display:flex;gap:0.3rem;align-items:center;margin-bottom:0.3rem">
 <button type="button" onclick="document.querySelectorAll('[name=coachee_ids] option').forEach(o=>o.selected=true)" class="small secondary" style="margin:0">Select All</button>
 <button type="button" onclick="document.querySelectorAll('[name=coachee_ids] option').forEach(o=>o.selected=false)" class="small secondary" style="margin:0">Clear</button>
 </div>
-<select name="coachee_ids" multiple>
+<select name="coachee_ids" multiple aria-label="Coachee ids">
 {% for cc in coachees %}<option value="{{ cc.id }}">{{ cc.name }}</option>{% endfor %}
 </select>
 </div>
@@ -113,7 +120,7 @@
 <input type="hidden" name="action" value="assign_library">
 <input type="hidden" name="template_id" id="lib-tmpl-id">
 <div id="lib-usage-info"></div>
-<label>Due Date (optional)</label><input type="date" name="due_date">
+<label>Due Date (optional)</label><input type="date" name="due_date" aria-label="Due Date (optional)">
 <label>Assign to</label>
 <select name="coachee_ids" multiple id="lib-coachees" onchange="showUsage()">
 {% for cc in coachees %}<option value="{{ cc.id }}">{{ cc.name }}</option>{% endfor %}
@@ -150,18 +157,20 @@
 {% if t.in_library %}<span class="tag library">lib</span>{% endif %}
 {% if t.auto_grade %}<span class="tag" style="background:var(--ok-subtle);color:var(--ok)">auto</span>{% endif %}
 {% if t.photo_validate %}<span class="tag" style="background:rgba(233,69,96,0.1);color:var(--accent)">📷 validate</span>{% endif %}
+{% if t.proof_pct %}<span class="tag" style="background:rgba(233,69,96,0.1);color:var(--accent)">📷 proof {{ t.proof_pct }}%</span>{% endif %}
+{% if t.points %}<span class="tag" style="background:{% if t.points > 0 %}var(--ok-subtle){% else %}rgba(239,68,68,0.1){% endif %};color:{% if t.points > 0 %}var(--ok){% else %}var(--danger){% endif %}">⭐ {{ '%+d'|format(t.points) }}</span>{% endif %}
 {% if t.tags %}{% for tag in t.tags.split(',') %}<span class="tag" style="background:rgba(59,130,246,0.1);color:#60a5fa">{{ tag.strip() }}</span> {% endfor %}{% endif %}
 {% if t.description %}<br><span class="muted">{{ t.description }}</span>{% endif %}
 <details style="margin-top:.3rem"><summary>Edit / Delete</summary>
 <form method="post" action="/coach/template/{{ t.id }}/edit" style="margin-top:.3rem">
     {{ csrf_field() }}
-<input type="text" name="title" value="{{ t.title }}" required style="font-size:.85rem">
-<textarea name="description" style="font-size:.85rem;min-height:40px;margin-top:.2rem">{{ t.description or '' }}</textarea>
-<input type="text" name="tags" value="{{ t.tags or '' }}" placeholder="Tags (comma-separated)" style="font-size:.85rem;margin-top:.2rem">
+<input type="text" name="title" value="{{ t.title }}" required style="font-size:.85rem" aria-label="Title">
+<textarea name="description" style="font-size:.85rem;min-height:40px;margin-top:.2rem" aria-label="Description">{{ t.description or '' }}</textarea>
+<input type="text" name="tags" value="{{ t.tags or '' }}" placeholder="Tags (comma-separated)" style="font-size:.85rem;margin-top:.2rem" aria-label="Tags (comma-separated)">
 <div style="display:flex;gap:.3rem;margin-top:.2rem;flex-wrap:wrap">
-<select name="category" style="font-size:.8rem;width:auto">{% for c in ['mental','physical','emotional','admin'] %}<option{% if t.category==c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
-<select name="difficulty" style="font-size:.8rem;width:auto">{% for d in ['easy','medium','hard'] %}<option{% if (t.difficulty or 'medium')==d %} selected{% endif %}>{{ d }}</option>{% endfor %}</select>
-<input type="number" name="recur_days" value="{{ t.recur_days or 0 }}" min="0" style="width:60px;font-size:.8rem" placeholder="days">
+<select name="category" style="font-size:.8rem;width:auto" aria-label="Category">{% for c in ['mental','physical','emotional','admin'] %}<option{% if t.category==c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="difficulty" style="font-size:.8rem;width:auto" aria-label="Difficulty">{% for d in ['easy','medium','hard'] %}<option{% if (t.difficulty or 'medium')==d %} selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+<input type="number" name="recur_days" value="{{ t.recur_days or 0 }}" min="0" style="width:60px;font-size:.8rem" placeholder="days" aria-label="days">
 <label style="font-size:.8rem;margin:0;display:flex;align-items:center;gap:.2rem"><input type="checkbox" name="recur_approx" value="1"{% if t.recur_approx %} checked{% endif %} style="width:auto">±</label>
 <label style="font-size:.8rem;margin:0;display:flex;align-items:center;gap:.2rem"><input type="checkbox" name="in_library" value="1"{% if t.in_library %} checked{% endif %} style="width:auto">lib</label>
 <label style="font-size:.8rem;margin:0;display:flex;align-items:center;gap:.2rem"><input type="checkbox" name="auto_grade" value="1"{% if t.auto_grade %} checked{% endif %} style="width:auto">auto</label>
@@ -277,4 +286,5 @@ function showUsage(){
   info.innerHTML=lines.length?'<div style="font-size:.85rem;margin-bottom:.5rem">'+lines.join('<br>')+'</div>':'';
 }
 </script>
+<script src="/static/ui.js"></script>
 </body></html>

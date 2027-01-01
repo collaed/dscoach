@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Automations</title>
 <link rel="stylesheet" href="/static/style.css">
-</head><body class="font-{{ font_pref }}">
+</head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
-<span class="title">DSCoaching</span>
+<h1 class="title">DSCoaching</h1>
 <a href="/coach">← Dashboard</a>
 </nav>
 {{ flash_block }}
@@ -18,20 +18,21 @@
     {{ csrf_field() }}
 <input type="hidden" name="action" value="create">
 <label>Rule Name</label>
-<input type="text" name="name" required placeholder="e.g. Encourage on streak milestone">
+<input type="text" name="name" required placeholder="e.g. Encourage on streak milestone" aria-label="Rule Name">
 <div class="row">
 <div>
 <label>Trigger</label>
-<select name="trigger" required>
+<select name="trigger" required aria-label="Trigger">
 <option value="task_completed">Task Completed</option>
 <option value="task_missed">Task Missed</option>
 <option value="checkin_submitted">Check-in Submitted</option>
 <option value="streak_milestone">Streak Milestone</option>
+<option value="ritual_missed">Ritual Missed</option>
 </select>
 </div>
 <div>
 <label>Action Type</label>
-<select name="action_type" required>
+<select name="action_type" required aria-label="Action Type">
 <option value="send_note">Send Note</option>
 <option value="award_badge">Award Badge</option>
 <option value="assign_task">Assign Task (template ID)</option>
@@ -43,7 +44,7 @@
 <div class="row" style="margin-top:0.4rem">
 <div>
 <label>Field</label>
-<select name="condition_field">
+<select name="condition_field" aria-label="Field">
 <option value="">No condition</option>
 <option value="streak">streak</option>
 <option value="strikes">strikes</option>
@@ -53,7 +54,7 @@
 </div>
 <div>
 <label>Operator</label>
-<select name="condition_op">
+<select name="condition_op" aria-label="Operator">
 <option value=">=">>=</option>
 <option value="<="><=</option>
 <option value=">">&gt;</option>
@@ -64,12 +65,12 @@
 </div>
 <div>
 <label>Value</label>
-<input type="text" name="condition_value" placeholder="e.g. 7">
+<input type="text" name="condition_value" placeholder="e.g. 7" aria-label="Value">
 </div>
 </div>
 </details>
 <label>Action Template (text for notes/badges, or task template ID for assign_task)</label>
-<textarea name="action_template" required placeholder="Well done {{name}}! {{streak}} days strong. Keep it up." style="min-height:70px"></textarea>
+<textarea name="action_template" required placeholder="Well done {{name}}! {{streak}} days strong. Keep it up." style="min-height:70px" aria-label="Action Template (text for notes/badges, or task template ID for assign_task)"></textarea>
 <button type="submit">Create Rule</button>
 </form>
 </div>

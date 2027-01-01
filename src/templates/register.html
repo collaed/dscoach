@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Register as Coach</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>body{min-height:100vh;display:flex;align-items:center;justify-content:center}
@@ -7,17 +7,17 @@
 .reg-card h1{text-align:center;margin-bottom:.5rem}
 .reg-card p.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
 .error{color:var(--danger);text-align:center;margin-bottom:1rem}
-</style></head><body class="font-{{ font_pref }}">
+</style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <div class="reg-card">
 <h1>🚀 Become a Coach</h1>
 <p class="sub">Create your free coaching account</p>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <form method="post">
     {{ csrf_field() }}
-<label>Display Name</label><input type="text" name="name" required placeholder="How your coachees will see you">
-<label>Username</label><input type="text" name="username" required placeholder="For login">
-<label>Password</label><input type="password" name="password" required minlength="6" placeholder="At least 6 characters">
-<label>Confirm Password</label><input type="password" name="password2" required placeholder="Type it again">
+<label>Display Name</label><input type="text" name="name" required placeholder="How your coachees will see you" aria-label="Display Name">
+<label>Username</label><input type="text" name="username" required placeholder="For login" aria-label="Username">
+<label>Password</label><input autocomplete="new-password" type="password" name="password" required minlength="6" placeholder="At least 6 characters" aria-label="Password">
+<label>Confirm Password</label><input autocomplete="new-password" type="password" name="password2" required placeholder="Type it again" aria-label="Confirm Password">
 <label>Your Timezone</label>
 <select name="timezone" id="tz-select"></select>
 <button style="width:100%;margin-top:1rem">Create Account</button>

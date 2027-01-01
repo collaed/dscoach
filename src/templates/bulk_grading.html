@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bulk Grading</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
 .name{color:var(--accent);font-weight:bold}
 .response{color:var(--text-secondary);font-size:.9rem;white-space:pre-wrap;margin:.3rem 0}
-</style></head><body class="font-{{ font_pref }}">
-<nav><span class="title">DSCoaching</span><a href="/coach">&larr; Dashboard</a></nav>
+</style></head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
+<nav><h1 class="title">DSCoaching</h1><a href="/coach">&larr; Dashboard</a></nav>
 <div class="page">
 <h2>Bulk Grading ({{ tasks|length }} pending)</h2>
 {% if tasks %}
@@ -34,7 +34,7 @@
 <div class="response">{{ t.response }}</div>
 <div class="row">
 <select name="grade_{{ t.id }}" style="width:auto"><option value="">—</option>{% for g in ['A','B','C','D','E','F'] %}<option>{{ g }}</option>{% endfor %}</select>
-<input type="text" name="comment_{{ t.id }}" placeholder="Comment..." style="flex:1">
+<input type="text" name="comment_{{ t.id }}" placeholder="Comment..." style="flex:1" aria-label="Comment...">
 </div>
 </div>
 {% endfor %}

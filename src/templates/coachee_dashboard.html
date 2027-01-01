@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{ lang|default('en') }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Dashboard</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -38,20 +38,43 @@
 }
 .reflection-row input[type=radio] { width: auto; margin: 0; }
 </style>
-</head><body class="font-{{ font_pref }}">
+</head><body class="font-{{ font_pref }} theme-{{ theme_pref }}">
 <nav>
 {% if session.get('coach_id') %}<img src="/coach/logo" style="max-height:26px;border-radius:4px" onerror="this.style.display='none'" alt="">{% endif %}
-<span class="title">{{ session.get('avatar','🌟') }} {{ coachee.name }}{% if coachee.current_streak %} <span class="streak-display">🔥 {{ coachee.current_streak }}</span>{% endif %}</span>
+<h1 class="title">{{ session.get('avatar','🌟') }} {{ coachee.name }}{% if coachee.current_streak %} <span class="streak-display"><span aria-hidden="true">🔥</span> {{ coachee.current_streak }}</span>{% endif %}{% if coachee.protocol_mode == 'formal' %} <span title="Formal protocol active" style="font-size:.75rem;padding:.15rem .5rem;border-radius:999px;background:var(--accent-subtle);color:var(--accent);border:1px solid var(--accent)"><span aria-hidden="true">⚜</span> Formal</span>{% endif %}</h1>
 <div class="menu-bar">
-<a href="/me/history">📖 {{ t('nav.history') }}</a>
-<a href="/me/help">❓ {{ t('nav.help') }}</a>
+<a href="/me/history"><span aria-hidden="true">📖</span> {{ t('nav.history') }}</a>
+<a href="/me/help"><span aria-hidden="true">❓</span> {{ t('nav.help') }}</a>
 <a href="/lang/{% if lang == 'fr' %}en{% else %}fr{% endif %}" style="font-size:.8rem;padding:.3rem .5rem">{% if lang == 'fr' %}EN{% else %}FR{% endif %}</a>
-<a href="/me/export">📥 {{ t('nav.export') }}</a>
+<a href="/me/export"><span aria-hidden="true">📥</span> {{ t('nav.export') }}</a>
 <a href="/logout" style="color:var(--muted);border-color:var(--border)">{{ t('nav.logout') }}</a>
 </div>
 </nav>
 
 {{ flash_block }}
+
+{% if weekly_designation %}
+<div class="section" style="border:1px solid {% if weekly_designation=='green' %}#2d6a4f{% elif weekly_designation=='yellow' %}#997404{% else %}#842029{% endif %};background:{% if weekly_designation=='green' %}#1b4332{% elif weekly_designation=='yellow' %}#664d03{% else %}#4a1515{% endif %};color:{% if weekly_designation=='green' %}#95d5b2{% elif weekly_designation=='yellow' %}#ffe69c{% else %}#ffb3b3{% endif %}">
+<strong>This week: {% if weekly_designation=='green' %}🟢 GREEN — Advance{% elif weekly_designation=='yellow' %}🟡 YELLOW — Develop{% else %}🔴 RED — Hold{% endif %}</strong>
+</div>
+{% endif %}
+
+{% if unavailable %}
+<div class="section" style="border:1px solid var(--accent);background:var(--accent-subtle)">
+<strong><span aria-hidden="true">🌙</span> You're marked unavailable</strong>{% if coachee.unavailable_until %} until {{ coachee.unavailable_until }}{% endif %}{% if coachee.unavailable_note %} — {{ coachee.unavailable_note }}{% endif %}.
+Tasks are paused and nothing will be marked missed while this is active.
+<form method="post" action="/me/available" style="display:inline;margin-left:.5rem">{{ csrf_field() }}<button type="submit" class="secondary" style="margin:0">I'm back</button></form>
+</div>
+{% else %}
+<details class="section"><summary><span aria-hidden="true">🌙</span> Declare unavailability</summary>
+<form method="post" action="/me/unavailable" style="margin-top:.6rem">
+{{ csrf_field() }}
+<label>Expected return date (optional)</label><input type="date" name="until" aria-label="Expected return date (optional)">
+<label>Note (optional)</label><input type="text" name="note" maxlength="300" placeholder="e.g. traveling, will check in when back" aria-label="Note (optional)">
+<button type="submit">Mark unavailable</button>
+</form>
+</details>
+{% endif %}
 
 {% if coachee.login_count is defined and coachee.login_count and coachee.login_count <= 3 %}
 <div style="margin:1rem 1.5rem">
@@ -63,24 +86,24 @@
 {% endif %}
 
 {% if coachee.status == 'paused' %}
-<div class="alert paused">⏸️ Your dynamic is currently paused. Your coach has been notified.</div>
+<div class="alert paused"><span aria-hidden="true">⏸️</span> Your dynamic is currently paused. Your coach has been notified.</div>
 {% elif coachee.status == 'stopped' %}
-<div class="alert">🛑 Dynamic stopped (safe word used). Written clarification required before proceeding.</div>
+<div class="alert"><span aria-hidden="true">🛑</span> Dynamic stopped (safe word used). Written clarification required before proceeding.</div>
 {% endif %}
 
 <div class="tabs">
-<div class="tab active" data-tab="rules">📜 Rules</div>
-{% if feat.checkins %}<div class="tab" data-tab="morning">🌅 Morning{% if badges.morning %}<span class="badge">{{ badges.morning }}</span>{% endif %}</div>
-<div class="tab" data-tab="evening">🌙 Evening{% if badges.evening %}<span class="badge">{{ badges.evening }}</span>{% endif %}</div>{% endif %}
-{% if feat.tasks %}<div class="tab" data-tab="tasks">📋 Tasks{% if badges.tasks %}<span class="badge">{{ badges.tasks }}</span>{% endif %}</div>{% endif %}
-{% if feat.conditioning %}<div class="tab" data-tab="conditioning">🧠 Mind{% if badges.conditioning %}<span class="badge">{{ badges.conditioning }}</span>{% endif %}</div>{% endif %}
-{% if feat.tracking %}<div class="tab" data-tab="tracking">📊 Tracking</div>{% endif %}
-{% if feat.notes %}<div class="tab" data-tab="notes">💬 Notes{% if badges.notes %}<span class="badge">{{ badges.notes }}</span>{% endif %}</div>{% endif %}
-<div class="tab" data-tab="boundaries">⚠️ Boundaries</div>
-{% if feat.goals %}<div class="tab" data-tab="goals">🎯 Goals</div>{% endif %}
-{% if feat.journal %}<div class="tab" data-tab="journal">📓 Journal</div>{% endif %}
-{% if feat.writing %}<div class="tab" data-tab="writing">✍️ Writing{% if writing_pending_constraints %}<span class="badge">{{ writing_pending_constraints }}</span>{% endif %}</div>{% endif %}
-{% if feat.photos %}<div class="tab" data-tab="photos">📸 Photos</div>{% endif %}
+<div class="tab active" data-tab="rules"><span aria-hidden="true">📜</span> Rules</div>
+{% if feat.checkins %}<div class="tab" data-tab="morning"><span aria-hidden="true">🌅</span> Morning{% if badges.morning %}<span class="badge">{{ badges.morning }}</span>{% endif %}</div>
+<div class="tab" data-tab="evening"><span aria-hidden="true">🌙</span> Evening{% if badges.evening %}<span class="badge">{{ badges.evening }}</span>{% endif %}</div>{% endif %}
+{% if feat.tasks %}<div class="tab" data-tab="tasks"><span aria-hidden="true">📋</span> Tasks{% if badges.tasks %}<span class="badge">{{ badges.tasks }}</span>{% endif %}</div>{% endif %}
+{% if feat.conditioning %}<div class="tab" data-tab="conditioning"><span aria-hidden="true">🧠</span> Mind{% if badges.conditioning %}<span class="badge">{{ badges.conditioning }}</span>{% endif %}</div>{% endif %}
+{% if feat.tracking %}<div class="tab" data-tab="tracking"><span aria-hidden="true">📊</span> Tracking</div>{% endif %}
+{% if feat.notes %}<div class="tab" data-tab="notes"><span aria-hidden="true">💬</span> Notes{% if badges.notes %}<span class="badge">{{ badges.notes }}</span>{% endif %}</div>{% endif %}
+<div class="tab" data-tab="boundaries"><span aria-hidden="true">⚠️</span> Boundaries</div>
+{% if feat.goals %}<div class="tab" data-tab="goals"><span aria-hidden="true">🎯</span> Goals</div>{% endif %}
+{% if feat.journal %}<div class="tab" data-tab="journal"><span aria-hidden="true">📓</span> Journal</div>{% endif %}
+{% if feat.writing %}<div class="tab" data-tab="writing"><span aria-hidden="true">✍️</span> Writing{% if writing_pending_constraints %}<span class="badge">{{ writing_pending_constraints }}</span>{% endif %}</div>{% endif %}
+{% if feat.photos %}<div class="tab" data-tab="photos"><span aria-hidden="true">📸</span> Photos</div>{% endif %}
 </div>
 
 <!-- RULES TAB -->
@@ -99,9 +122,57 @@
 {% endif %}
 </div>
 
+<div class="section">
+<h3><span aria-hidden="true">⭐</span> Score</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:0.5rem">
+<div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
+<div style="font-size:1.3rem;font-weight:700;color:var(--text)">{{ score.today }}</div>
+<div style="font-size:0.75rem;color:var(--muted)">Today</div>
+</div>
+<div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
+<div style="font-size:1.3rem;font-weight:700;color:var(--text)">{{ score.this_week }}</div>
+<div style="font-size:0.75rem;color:var(--muted)">This Week</div>
+</div>
+<div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
+<div style="font-size:1.3rem;font-weight:700;color:var(--text)">{{ score.this_month }}</div>
+<div style="font-size:0.75rem;color:var(--muted)">This Month</div>
+</div>
+<div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
+<div style="font-size:1.3rem;font-weight:700;color:var(--text)">{{ score.best_week }}</div>
+<div style="font-size:0.75rem;color:var(--muted)">Best Week</div>
+</div>
+<div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
+<div style="font-size:1.3rem;font-weight:700;color:var(--accent)">{{ score.all_time }}</div>
+<div style="font-size:0.75rem;color:var(--muted)">Balance</div>
+</div>
+</div>
+</div>
+
+{% if rewards %}
+<div class="section">
+<h3><span aria-hidden="true">🎁</span> Rewards</h3>
+{% for r in rewards %}
+<div class="entry">
+<strong>{{ r.title }}</strong> — {{ r.point_cost }} pts
+{% if r.description %}<br><span class="muted small">{{ r.description }}</span>{% endif %}
+<form method="post" action="/me/reward/{{ r.id }}/redeem" style="display:inline">{{ csrf_field() }}
+<button type="submit" class="small" style="margin:0"{% if score.all_time < r.point_cost %} disabled title="Not enough points yet"{% endif %}>Redeem</button>
+</form>
+</div>
+{% endfor %}
+{% if my_redemptions %}
+<details><summary class="muted small">My requests ({{ my_redemptions|length }})</summary>
+{% for r in my_redemptions %}
+<div class="entry" style="padding:.3rem 0">{{ r.title }} — {{ r.point_cost }} pts <span class="badge {{ r.status }}">{{ r.status }}</span></div>
+{% endfor %}
+</details>
+{% endif %}
+</div>
+{% endif %}
+
 {% if earned_badges %}
 <div class="section">
-<h3>🏆 Badges</h3>
+<h3><span aria-hidden="true">🏆</span> Badges</h3>
 <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
 {% for b in earned_badges %}
 <div style="background:var(--input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.4rem 0.7rem;font-size:0.82rem;display:flex;align-items:center;gap:0.3rem" title="{{ b.description }}">
@@ -113,7 +184,7 @@
 {% endif %}
 
 <div class="section">
-<h3>📊 This Week</h3>
+<h3><span aria-hidden="true">📊</span> This Week</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.5rem">
 <div style="text-align:center;padding:0.6rem;background:var(--input);border-radius:var(--radius-sm)">
 <div style="font-size:1.3rem;font-weight:700;color:var(--text)">{{ weekly_report.avg_grade }}</div>
@@ -146,7 +217,7 @@
 
 {% if rituals %}
 <div class="section">
-<h3>🕯️ Daily Rituals</h3>
+<h3><span aria-hidden="true">🕯️</span> Daily Rituals</h3>
 {% for r in rituals %}
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border)">
 <div>
@@ -158,7 +229,7 @@
 {% else %}
 <form method="post" action="/me/ritual/{{ r.id }}/complete" style="margin:0">
     {{ csrf_field() }}
-<button type="submit" class="small" style="margin:0">✓ Complete</button>
+<button type="submit" class="small" style="margin:0"><span aria-hidden="true">✓</span> Complete</button>
 </form>
 {% endif %}
 </div>
@@ -204,10 +275,11 @@
 <div class="panel" id="tab-morning">
 <div class="section">
 <h3>Morning Check-In</h3>
-<p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem">To be completed within 2 hours of starting your day.</p>
+<p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem">To be completed within 2 hours of starting your day.
+{% if coachee.checkin_mode == 'rewarded' %}<span style="color:var(--accent)"><span aria-hidden="true">⭐</span> Check-ins earn points.</span>{% elif coachee.checkin_mode == 'required' %}<span style="color:var(--danger)"><span aria-hidden="true">⚠</span> Daily check-in required.</span>{% endif %}</p>
 {% for ci in today_checkins if ci.checkin_type == 'morning' %}
 <div class="checkin-done">
-<span>✓</span> Submitted at {{ ci.created_at }}
+<span><span aria-hidden="true">✓</span></span> Submitted at {{ ci.created_at }}
 </div>
 <div style="white-space:pre-wrap;font-size:0.9rem;color:var(--text-secondary);padding:0.5rem;background:var(--input);border-radius:var(--radius-sm)">{{ ci.content }}</div>
 {% endfor %}
@@ -227,6 +299,12 @@
 • One behavior you will consciously improve today
 • One physical activity goal
 
+Close with your sign-off..." aria-label="• How you are feeling physically
+• How you slept
+• One intention for the day
+• One behavior you will consciously improve today
+• One physical activity goal
+
 Close with your sign-off..."></textarea>
 <button type="submit">Submit Morning Check-In</button>
 </form>
@@ -241,7 +319,7 @@ Close with your sign-off..."></textarea>
 <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem">To be completed within 1 hour of going to bed.</p>
 {% for ci in today_checkins if ci.checkin_type == 'evening' %}
 <div class="checkin-done">
-<span>✓</span> Submitted at {{ ci.created_at }}
+<span><span aria-hidden="true">✓</span></span> Submitted at {{ ci.created_at }}
 </div>
 <div style="white-space:pre-wrap;font-size:0.9rem;color:var(--text-secondary);padding:0.5rem;background:var(--input);border-radius:var(--radius-sm)">{{ ci.content }}</div>
 {% endfor %}
@@ -250,6 +328,11 @@ Close with your sign-off..."></textarea>
     {{ csrf_field() }}
 <input type="hidden" name="checkin_type" value="evening">
 <textarea name="content" required placeholder="• What you did well in serving today
+• Where you fell short
+• One thing you successfully completed
+• One way you will improve tomorrow
+
+Close with your sign-off..." aria-label="• What you did well in serving today
 • Where you fell short
 • One thing you successfully completed
 • One way you will improve tomorrow
@@ -274,24 +357,26 @@ Close with your sign-off..."></textarea>
 </div>
 <div class="task-meta">
 {% if t.due_date %}Due: {{ t.due_date }}{% endif %}
-{% if t.frozen_after %} · <span style="color:var(--warn)">⏰ Freezes {{ t.frozen_after }}</span>{% endif %}
+{% if t.frozen_after %} · <span style="color:var(--warn)"><span aria-hidden="true">⏰</span> Freezes {{ t.frozen_after }}</span>{% endif %}
+{% if t.proof_required %} · <span class="tag" style="background:rgba(233,69,96,0.15);color:var(--accent)"><span aria-hidden="true">📷</span> Proof required</span>
+{% elif t.proof_pct %} · <span class="muted small" title="This task type may randomly require photo proof (agreed with your coach)"><span aria-hidden="true">📷</span> may require photo (~{{ t.proof_pct }}% of the time)</span>{% endif %}
 </div>
 {% if t.task_desc %}<p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.6rem">{{ t.task_desc }}</p>{% endif %}
 <form method="post" action="/me/task/{{ t.id }}" enctype="multipart/form-data">
     {{ csrf_field() }}
-<textarea name="response" required placeholder="Report on this task..."></textarea>
-<details style="margin-top:0.5rem">
-<summary>Attach photo & self-reflection (optional)</summary>
+<textarea name="response" required placeholder="Report on this task..." aria-label="Report on this task..."></textarea>
+<details style="margin-top:0.5rem"{% if t.proof_required %} open{% endif %}>
+<summary>Attach photo & self-reflection{% if t.proof_required %} <strong style="color:var(--accent)">(photo required)</strong>{% else %} (optional){% endif %}</summary>
 <div style="margin-top:0.5rem">
-<label>📎 Attach photo (auto-resized)</label>
-<input type="file" accept="image/*" onchange="resizeImg(this)" style="font-size:0.85rem">
+<label><span aria-hidden="true">📎</span> Attach photo (auto-resized)</label>
+<input type="file" accept="image/*" onchange="resizeImg(this)" style="font-size:0.85rem" aria-label="📎 Attach photo (auto-resized)">
 <input type="hidden" name="attachment_data" class="att-data">
 </div>
 <div class="reflection-row">
 <span style="font-size:0.82rem;color:var(--text-secondary)">How did this feel?</span>
 {% for i in range(1,6) %}<label><input type="radio" name="reflection_rating" value="{{ i }}"> {{ '😣😕😐🙂😊'[i-1] }}</label>{% endfor %}
 </div>
-<input type="text" name="reflection_text" placeholder="Any thoughts..." style="font-size:0.85rem;margin-top:0.3rem">
+<input type="text" name="reflection_text" placeholder="Any thoughts..." style="font-size:0.85rem;margin-top:0.3rem" aria-label="Any thoughts...">
 </details>
 <div style="display:flex;gap:0.5rem;margin-top:0.6rem">
 <button type="submit">Mark Complete</button>
@@ -316,7 +401,7 @@ Close with your sign-off..."></textarea>
 <p style="color:var(--text);font-size:0.92rem;line-height:1.6;margin-bottom:0.6rem">{{ mc.prompt_text }}</p>
 <form method="post" action="/me/conditioning/{{ mc.id }}">
     {{ csrf_field() }}
-<textarea name="content" required placeholder="Your response... include timestamps."></textarea>
+<textarea name="content" required placeholder="Your response... include timestamps." aria-label="Your response... include timestamps."></textarea>
 <button type="submit">Submit Response</button>
 </form>
 </div>
@@ -333,14 +418,14 @@ Close with your sign-off..."></textarea>
 <h3>Log Tracking</h3>
 <form method="post" action="/me/tracking">
     {{ csrf_field() }}
-<select name="category" style="margin-bottom:0.5rem">
+<select name="category" style="margin-bottom:0.5rem" aria-label="Category">
 <option value="food">🍽️ Food / Meals</option>
 <option value="hydration">💧 Hydration</option>
 <option value="alcohol">🍷 Alcohol</option>
 <option value="exercise">🏃 Exercise</option>
 <option value="emotional">💭 Emotional Regulation</option>
 </select>
-<textarea name="content" required placeholder="What did you eat/drink/do? Details, duration, effort..."></textarea>
+<textarea name="content" required placeholder="What did you eat/drink/do? Details, duration, effort..." aria-label="What did you eat/drink/do? Details, duration, effort..."></textarea>
 <button type="submit">Log Entry</button>
 </form>
 </div>
@@ -363,7 +448,7 @@ Close with your sign-off..."></textarea>
 <h3>Send a Note</h3>
 <form method="post" action="/me/note">
     {{ csrf_field() }}
-<textarea name="content" required placeholder="Write to your coach..."></textarea>
+<textarea name="content" required placeholder="Write to your coach..." aria-label="Write to your coach..."></textarea>
 <button type="submit">Send Note</button>
 </form>
 </div>
@@ -390,10 +475,8 @@ Close with your sign-off..."></textarea>
 <h3>Safe Word & Pause</h3>
 <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.2rem">Your safe word is: <strong style="color:var(--accent)">{{ coachee.safe_word }}</strong></p>
 <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
-<form method="post" action="/me/pause"><button type="submit" name="word" value="pause" class="secondary" style="margin:0">⏸️ I need to pause</button></form>
-    {{ csrf_field() }}
-<form method="post" action="/me/pause"><button type="submit" name="word" value="RED" onclick="return confirm('This will STOP the dynamic entirely. Are you sure?')" style="margin:0">🛑 {{ coachee.safe_word }}</button></form>
-    {{ csrf_field() }}
+<form method="post" action="/me/pause"><button type="submit" name="word" value="pause" class="secondary" style="margin:0"><span aria-hidden="true">⏸️</span> I need to pause</button>{{ csrf_field() }}</form>
+<form method="post" action="/me/pause"><button type="submit" name="word" value="RED" onclick="return confirm('This will STOP the dynamic entirely. Are you sure?')" style="margin:0"><span aria-hidden="true">🛑</span> {{ coachee.safe_word }}</button>{{ csrf_field() }}</form>
 </div>
 </div>
 <div class="section">
@@ -405,6 +488,13 @@ Close with your sign-off..."></textarea>
 <a href="/font/modern" style="padding:.4rem .7rem;border-radius:var(--radius-sm);border:1px solid {% if font_pref == 'modern' %}var(--accent){% else %}var(--border){% endif %};text-decoration:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem">Modern</a>
 </div>
 </div>
+<div class="section">
+<h3>{% if lang == 'fr' %}Thème{% else %}Theme{% endif %}</h3>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem">
+<a href="/theme/default" style="padding:.4rem .7rem;border-radius:var(--radius-sm);border:1px solid {% if theme_pref == 'default' %}var(--accent){% else %}var(--border){% endif %};text-decoration:none;color:var(--text);font-size:.85rem">Default</a>
+<a href="/theme/noir" style="padding:.4rem .7rem;border-radius:var(--radius-sm);border:1px solid {% if theme_pref == 'noir' %}var(--accent){% else %}var(--border){% endif %};text-decoration:none;color:var(--text);font-size:.85rem">Noir</a>
+</div>
+</div>
 </div>
 
 <!-- GOALS TAB -->
@@ -413,8 +503,8 @@ Close with your sign-off..."></textarea>
 <h3>Propose a Goal</h3>
 <form method="post" action="/me/goal">
     {{ csrf_field() }}
-<input type="text" name="title" placeholder="Goal title..." required>
-<textarea name="description" placeholder="Describe your goal..." style="margin-top:0.4rem;min-height:70px"></textarea>
+<input type="text" name="title" placeholder="Goal title..." required aria-label="Goal title...">
+<textarea name="description" placeholder="Describe your goal..." style="margin-top:0.4rem;min-height:70px" aria-label="Describe your goal..."></textarea>
 <button type="submit">Propose Goal</button>
 </form>
 </div>
@@ -445,7 +535,7 @@ Close with your sign-off..."></textarea>
 <h3>Journal</h3>
 <form method="post" action="/me/journal">
     {{ csrf_field() }}
-<textarea name="content" placeholder="Write freely..." required style="min-height:120px"></textarea>
+<textarea name="content" placeholder="Write freely..." required style="min-height:120px" aria-label="Write freely..."></textarea>
 <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.4rem">
 <input type="checkbox" name="visible_to_coach" id="vis_coach" value="1" style="width:auto">
 <label for="vis_coach" style="margin:0;color:var(--text-secondary);font-size:0.84rem">Share with coach</label>
@@ -459,7 +549,7 @@ Close with your sign-off..."></textarea>
 {% for j in journals %}
 <div class="entry">
 <div style="white-space:pre-wrap;color:var(--text);font-size:0.9rem">{{ j.content }}</div>
-<div class="time">{{ j.created_at }}{% if j.visible_to_coach %} · <span style="color:var(--ok)">👁️ shared</span>{% endif %}</div>
+<div class="time">{{ j.created_at }}{% if j.visible_to_coach %} · <span style="color:var(--ok)"><span aria-hidden="true">👁️</span> shared</span>{% endif %}</div>
 </div>
 {% endfor %}
 </div>
@@ -473,7 +563,7 @@ Close with your sign-off..."></textarea>
 <!-- WRITING TAB -->
 <div class="panel" id="tab-writing">
 <div class="section">
-<h3>✍️ Creative Writing <span style="font-size:0.8rem;color:var(--muted)">({{ writing_count }} works)</span></h3>
+<h3><span aria-hidden="true">✍️</span> Creative Writing <span style="font-size:0.8rem;color:var(--muted)">({{ writing_count }} works)</span></h3>
 {% if writing_pending_constraints %}
 <div style="background:var(--input);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:0.6rem;margin-bottom:1rem">
 <strong style="color:var(--accent)">Active Constraints:</strong>
@@ -483,16 +573,16 @@ Close with your sign-off..."></textarea>
 <a href="/me/writing" class="btn" style="display:inline-block;margin-bottom:1rem;font-size:0.85rem">Open Collection</a>
 <form method="post" action="/me/writing/submit">
     {{ csrf_field() }}
-<input type="text" name="title" placeholder="Title (optional)">
-<textarea name="content" placeholder="Write your poem or entry here..." required style="min-height:150px;font-family:Georgia,serif"></textarea>
+<input type="text" name="title" placeholder="Title (optional)" aria-label="Title (optional)">
+<textarea name="content" placeholder="Write your poem or entry here..." required style="min-height:150px;font-family:Georgia,serif" aria-label="Write your poem or entry here..."></textarea>
 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:0.4rem">
-<select name="work_type" style="width:auto;font-size:0.84rem">
+<select name="work_type" style="width:auto;font-size:0.84rem" aria-label="Work type">
 <option value="poem">Poem</option>
 <option value="prose">Prose</option>
 <option value="reflection">Reflection</option>
 <option value="freeform">Freeform</option>
 </select>
-<input type="text" name="tags" placeholder="Tags (comma-separated)" style="flex:1;font-size:0.84rem">
+<input type="text" name="tags" placeholder="Tags (comma-separated)" style="flex:1;font-size:0.84rem" aria-label="Tags (comma-separated)">
 </div>
 <button type="submit" style="margin-top:0.6rem">Submit Work</button>
 </form>
@@ -503,11 +593,11 @@ Close with your sign-off..."></textarea>
 <div class="panel" id="tab-photos">
 <div class="section">
 <h3>Progress Photo</h3>
-<input type="file" accept="image/*" onchange="resizePhoto(this)" style="font-size:0.85rem">
+<input type="file" accept="image/*" onchange="resizePhoto(this)" style="font-size:0.85rem" aria-label="Choose a progress photo">
 <form method="post" action="/me/progress-photo" id="photo-form" style="display:none;margin-top:0.6rem">
     {{ csrf_field() }}
 <input type="hidden" name="photo_data" id="photo-data">
-<input type="text" name="caption" placeholder="Caption (optional)">
+<input type="text" name="caption" placeholder="Caption (optional)" aria-label="Caption (optional)">
 <button type="submit">Upload Photo</button>
 </form>
 </div>
@@ -576,4 +666,5 @@ function resizePhoto(input){
   reader.readAsDataURL(input.files[0]);
 }
 </script>
+<script src="/static/ui.js"></script>
 </body></html>
