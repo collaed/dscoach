@@ -20,8 +20,8 @@
 <input type="hidden" name="action" value="assemble">
 {% for s in sections %}
 <div class="sec-row">
-<input type="checkbox" name="section_ids" value="{{ s.id }}"{% if s.id in selected_ids %} checked{% endif %}>
-<input type="text" name="order_{{ s.id }}" placeholder="{{ s.sort_hint }}" aria-label="{{ s.sort_hint }}">
+<input type="checkbox" name="section_ids" value="{{ s.id }}" aria-label="Include {{ s.title }}"{% if s.id in selected_ids %} checked{% endif %}>
+<input type="text" name="order_{{ s.id }}" placeholder="{{ s.sort_hint }}" aria-label="Order of {{ s.title }}">
 <span><strong>{{ s.title }}</strong> <span class="badge">{{ s.category }}</span>{% if not s.coach_id %} <span class="badge">default</span>{% endif %}
 {% if s.reusability == 'adapt_heavily' %}<br><span class="warn-adapt">⚠ Drawn from a real personal example — read and rewrite before using.</span>{% endif %}
 </span>

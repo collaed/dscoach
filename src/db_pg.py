@@ -17,7 +17,7 @@ DB_CONFIG = {
     "host": os.environ.get("DB_HOST", "postgres"),
     "port": int(os.environ.get("DB_PORT", 5432)),
     "user": os.environ.get("DB_USERNAME", "coaching"),
-    "password": os.environ.get("DB_PASSWORD", "coaching_pwd_2026"),
+    "password": os.environ.get("DB_PASSWORD"),
     "dbname": os.environ.get("DB_NAME", "coaching"),
 }
 
